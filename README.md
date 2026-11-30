@@ -1,54 +1,67 @@
-# Path of Levelling 2
+# Path of Levelling 2 (fork)
 
-A levelling overlay for Path Of Exile 2
+A levelling overlay for Path of Exile 2.
 
-## Documentation
-To see the full documentation, including the quick start guide, go here: https://kami-guru.github.io/path-of-levelling-2/
+This is a fork of [Kami-Guru/path-of-levelling-2](https://github.com/Kami-Guru/path-of-levelling-2), which was made by Kami Guru. It keeps everything the original does and adds clearer zone notes, reward tracking, custom hotkeys and more (listed below). The notes target the **0.5 campaign**.
+
+Current version: **0.1.46**
+
+## Download
+Get it from this fork's [Releases](https://github.com/voineaandrei/poe2_leveling_overlay/releases) page:
+- **`Path-Of-Levelling-2-Setup-<version>.exe`**: installer. It installs for your Windows user (no admin needed), adds Start Menu/Desktop shortcuts, and **updates itself from this fork's releases**.
+- **`Path-Of-Levelling-2-<version>-portable.exe`**: a single exe you can keep anywhere. It installs nothing and **never updates itself**.
+
+Settings, builds, edited notes and reward progress live in `%APPDATA%`, so both versions share them.
+
+The original documentation (quick start, customising notes, gem setups) still applies: https://kami-guru.github.io/path-of-levelling-2/
 
 ## Features
-Feature List:
- - Display Act and Zone notes that automatically update when changing zone
- - Display Gem Setups that automatically update when levelling up
- - Display Level Diff, the difference between player level and monster level, and EXP modifier, which updates when levelling up and when changing zone
- - Builds:
-     - Customisable per-build Act and Zone notes
-         - Ability to copy Act and Zone notes from another build
-     - Customisable per-build Gem Setups at different level breakpoints
- - Misc:
-     - Hotkeys to show/hide any part of the overlay
-     - Fully resizable/movable overlay elements
-     - Adjustable font sizing
-  
-## To-Do:
-Backlog:
- - Show diff between gem setups (e.g. Green for new gems, Blue for upgrades, Red for removed)
- - Add the ability for hiding images/notes/gem setups after a customisable duration in each zone
- - Better updating system, only checking on startup and only updating on next startup is not good enough
- - Put overlay on second monitor (probably need to just put it in a browser tab cuz Electron)
+From the original:
+ - Act and Zone notes that update automatically when you change zone
+ - Gem Setups that update automatically when you level up
+ - Level Diff (player vs monster level) and EXP modifier, updated on level up and zone change
+ - Zone layout images
+ - Builds: per-build Act/Zone notes (can be copied from another build) and per-build Gem Setups at level breakpoints
+ - Resizable/movable overlay elements, adjustable font size
 
- - Bug: Input textboxes are wonky (any wrapped lines cause a variety of display issues)
- - Bug: Gem Setups Tracker is adding an extra empty line at the bottom, for whatever reason
+Added in this fork:
+ - **Rewritten zone notes (0.5)**: each zone starts with a short `!` summary of what to do (verb first: "Kill Beira, Exit > Ogham Village"), followed by short tips. Optional zones start with an **OPTIONAL ZONE** badge. Bosses, rewards and optional zones were checked against poe2db (v0.5).
+ - **Notes highlighting** (display only, the text you save is never changed):
+     - "Kill ..." in red, "Exit >" in green, destinations ("Waypoint > ...", "TP > Town") in cyan
+     - Rewards coloured by type: Passive Points green, +Life red, Fire/Cold/Lightning res orange/blue/yellow, Spirit violet, Mana blue, gem rewards ("Lvl 2 Skill") purple
+     - In the act notes, monsters to kill and quest items to pick up are coloured too, and "Flasks" (the levels to buy flasks at) is red
+ - **Reward tracking**: reads Client.txt ("You have received 2 Passive Skill Points"...) and ticks the matching act notes line with a ✓. Progress is kept per character, and on startup only the part of the log written while the overlay was closed is read.
+ - **Custom global hotkeys** (General Settings). Defaults: Ctrl+Alt+Capslock hide/show everything, Ctrl+Alt+S settings, Ctrl+Alt+Z zone notes, Ctrl+Alt+N act notes, Ctrl+Alt+I layout images, Ctrl+Alt+L level tracker, Ctrl+Alt+G gem tracker
+ - **Hide/Show button** that is always on screen and can be dragged while settings are open, plus a tray menu (Hide/Show Overlay, Open Settings)
+ - **Background opacity** per overlay element. Only the grey background fades; the text gets an outline to stay readable.
+ - **Font size per overlay element** (zone notes, level tracker, gem tracker)
+ - **Act notes can be collapsed** inside the zone notes overlay
+ - **Gem names coloured by attribute** (str red, dex green, int blue, hybrids both) in the Gem Tracker, with common shorthands recognised. Data comes from RePoE; run `node scripts/updatePoe2Gems.mjs` after a game patch.
+ - **Settings fixes**: textboxes grow with their content (wrapped lines no longer break them), switching settings pages warns about unsaved changes, new builds start empty instead of copying unsaved edits, gem setups no longer get an extra empty line
+ - **Log reading fixes**: when several level ups or zone changes arrive at once, the last one wins, and half-written lines are never missed
 
-In Progress:
- - Bug URGENT: Changing page on the settings screen will wipe any unsaved changes without warning
- - Bug: Adding a new build will copy all the changes from the previous build in the UI but not actually save them. New build should be added with no changes from Default build.
+## Building from source
+```
+npm install
+npm run dev                  # run in development
+```
+Portable exe only (for local testing, nothing is uploaded):
+```
+npm run transpile:electron && npm run build && npx electron-builder --win portable --x64 -p never
+```
+Release (installer + portable, uploaded as a GitHub Release of this fork). Bump `"version"` in `package.json` first and set a `GH_TOKEN` with write access to the repo:
+```
+npm run dist:win
+```
+The installer looks for updates in the repo set under `"publish"` in `package.json` (`voineaandrei/poe2_leveling_overlay`). A release must be published (not a draft or pre-release) and contain the installer, its `.blockmap` and `latest.yml`.
 
-Recently Completed:
- - Update some zones I forgot about in 0.4 (Clearfell, Mud Burrow)
- - Another pass on some of the more egregiously-sized images (Sisters of Garukhan tile image lmao)
- - Add a PR that adds notes from the recent [0.5 Campaign Streamlining teaser](https://www.youtube.com/watch?v=miL0Ms-VwGI)
-     - Will merge this & publish a release ~72 hours before launch
+## Known issues / To-do
+ - A few note details were not confirmed online: the Brambleghast / Rotten Druid rewards, where the shark fin is handed in (Kaimana vs Ngakanu), and the Utzaal boss. Lightless Passage, Eye of Hinekora, Halls of the Dead and Trial of the Ancestors are marked optional, but that is less certain than for the other optional zones.
+ - Reward ticks are matched to the exact act notes line text, so editing a line loses its saved tick
+ - Updates are only checked on startup and installed when the app closes
+ - Show the diff between gem setups (new / upgraded / removed gems)
+ - Hide images/notes/gem setups after a set time in each zone
+ - Put the overlay on a second monitor
 
-
-
-Canned:
- - ~~An overlay which shows a screenshot of a passive skill tree (presumably from POB), with many potential screenshots~~
-     - The in-game builds added in 0.5 are just better
- - ~~Custom Hotkeys~~
-     - This is not really possible in Electron, any pre-registered system shortcuts (e.g. Ctrl+C) will result in the hotkey not working at all. There is a small set of available hotkeys
-     - Could potentially have hotkeys that are Ctrl+Alt+[Custom Key], but whatever that's low prio 
-
-## Support: 
-If you would like to support my work, you can buy me a coffee at https://ko-fi.com/kamiguru
-
-Also XTheFarmerX is bald
+## Credits
+Made by Kami Guru ([original repo](https://github.com/Kami-Guru/path-of-levelling-2)). To support the original author: https://ko-fi.com/kamiguru
