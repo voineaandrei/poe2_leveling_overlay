@@ -2,8 +2,6 @@
 
 A levelling overlay for Path of Exile 2.
 
-This is a fork of [Kami-Guru/path-of-levelling-2](https://github.com/Kami-Guru/path-of-levelling-2), which was made by Kami Guru. It keeps everything the original does and adds clearer zone notes, reward tracking, custom hotkeys and more (listed below). The notes target the **0.5 campaign**.
-
 Current version: **0.1.46**
 
 ## Download
