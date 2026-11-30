@@ -7,6 +7,7 @@ import { AboutSettingsComponent } from './AboutSettingsComponent';
 import { ActNotesSettingsComponent } from './ActNotesSettingsComponent';
 import { ZoneNotesSettingsComponent } from './ZoneNotesSettingsComponent';
 import { confirmDiscardChanges } from './unsavedChanges';
+import { useUpdateInfo } from './useUpdateInfo';
 
 type SettingsPage = 'General' | 'Gems' | 'Act Notes' | 'Zone Notes' | 'About';
 const SETTINGS_PAGES: SettingsPage[] = ['General', 'Gems', 'Act Notes', 'Zone Notes', 'About'];
@@ -42,6 +43,7 @@ export function SettingsComponent({
 		setPageIsDirty(false);
 		setActivePage(page);
 	};
+	const updateInfo = useUpdateInfo();
 	const [isHovered, setIsHovered] = useState(false);
 	const [moveMode, setMoveMode] = useState(false);
 
@@ -135,7 +137,21 @@ export function SettingsComponent({
 			<div className="SettingsOverlay">
 				{/* Banner */}
 				<div className="SettingsBanner">
-					Settings - Path of Levelling 2
+					<span className="SettingsBannerTitle">
+						Settings - Path of Levelling 2
+						{/* New version on GitHub - details and the update button are on the About page */}
+						{updateInfo?.latestVersion && (
+							<button
+								className="UpdateBadge"
+								title="A new version is available - see About"
+								onClick={() => changePage('About')}
+							>
+								{updateInfo.readyToInstall
+									? `Update v${updateInfo.latestVersion} ready`
+									: `New version v${updateInfo.latestVersion}`}
+							</button>
+						)}
+					</span>
 					{/* Hidden Move Button */}
 					{isHovered && !moveMode && (
 						<div className="SettingsMenu">

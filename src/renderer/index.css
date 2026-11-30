@@ -119,6 +119,29 @@ react-draggable {
 	justify-content: space-between;
 }
 
+/* "New version" badge in the settings banner */
+.SettingsBannerTitle {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	white-space: nowrap;
+}
+
+.SettingsBanner .UpdateBadge {
+	background: #2f7d3a;
+	color: #fff;
+	border: none;
+	border-radius: 2px;
+	padding: 2px 8px;
+	font-size: 0.85em;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+.SettingsBanner .UpdateBadge:hover {
+	background: #3b9a48;
+}
+
 /* Settings Sidebar */
 .SettingsSidebar {
 	position: absolute;
@@ -1022,6 +1045,38 @@ react-draggable {
 	text-decoration-thickness: 2px;
 	text-decoration: underline;
 	outline: none;
+}
+
+.AboutSettingsWrapper button {
+	background: #353e54;
+	color: #fff;
+	border: none;
+	border-radius: 2px;
+	padding: 4px 8px;
+	cursor: pointer;
+	font-size: inherit;
+}
+
+.AboutSettingsWrapper button:hover:not(:disabled) {
+	background: #46516d;
+}
+
+.AboutSettingsWrapper button:disabled {
+	opacity: 0.6;
+	cursor: default;
+}
+
+.AboutSettingsWrapper .UpdateAvailable {
+	color: #7ee36a;
+	font-weight: bold;
+}
+
+.AboutSettingsWrapper .UpdateAvailable button {
+	background: #2f7d3a;
+}
+
+.AboutSettingsWrapper .UpdateError {
+	color: #ff9248;
 }
 
 /* Tracker Overlays ------------------- */

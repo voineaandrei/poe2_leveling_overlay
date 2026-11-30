@@ -10,7 +10,6 @@ import {
 } from "electron";
 import log from "electron-log";
 import { OVERLAY_WINDOW_OPTS, OverlayController } from "electron-overlay-window";
-import electronUpdater, { type AppUpdater } from "electron-updater";
 import path from "path";
 import { LogWatcherService } from "./services/LogWatcherService.js";
 import { getDesktopIconPath, getPreloadPath, getUIPath, isDev } from "./pathResolver.js";
@@ -18,6 +17,7 @@ import { objectFactory } from "./objectFactory.js";
 import { getProfile } from "./profiles/profiles.js";
 import { ipcMainHandle, ipcWebContentsSend } from "./ipc/ipcWrappers.js";
 import { DEFAULT_HOTKEYS, HotkeyAction } from "./zodSchemas/schemas.js";
+import { updateService } from "./services/UpdateService.js";
 
 // Only allow one instance of the app
 if (!app.requestSingleInstanceLock()) {
@@ -25,16 +25,6 @@ if (!app.requestSingleInstanceLock()) {
 	app.quit();
 }
 
-export function getAutoUpdater(): AppUpdater {
-	// Using destructuring to access autoUpdater due to the CommonJS module of 'electron-updater'.
-	// It is a workaround for ESM compatibility issues, see https://github.com/electron-userland/electron-builder/issues/7976.
-	const { autoUpdater } = electronUpdater;
-	return autoUpdater;
-}
-
-getAutoUpdater().logger = log;
-//@ts-ignore
-getAutoUpdater().logger.transports.file.level = "info";
 log.info("App starting...");
 
 // Basically remove the scale factor people use on windows - we only need to scale font size
@@ -49,26 +39,11 @@ app.whenReady().then(async () => {
 		createWindow,
 		process.platform === "linux" ? 1000 : 0 // https://github.com/electron/electron/issues/16809
 	);
-
-	// Auto updates come from the GitHub releases of the repo set in package.json "publish".
-	// Only the installed version updates itself: the portable exe (electron-builder sets
-	// PORTABLE_EXECUTABLE_DIR for it) and dev runs never check.
-	const isPortable = !!process.env.PORTABLE_EXECUTABLE_DIR;
-	if (app.isPackaged && !isPortable) {
-		getAutoUpdater()
-			.checkForUpdatesAndNotify()
-			.catch((e) => log.warn("Auto update check failed", e));
-	}
 });
 
 // Remember how far Client.txt was read, so next start only reads what's new
 app.on("before-quit", () => {
 	objectFactory.getRewardTracker().saveLogPosition();
-});
-
-// Check for update on startup
-getAutoUpdater().on("update-available", (message) => {
-	log.info("Checked for update, received:", message);
 });
 
 let tray: Tray | undefined;
@@ -81,6 +56,7 @@ function buildTrayMenu(mainWindow: BrowserWindow) {
 	const hotkeyLabel = (accelerator: string) => (accelerator ? ` (${accelerator})` : "");
 	tray.setContextMenu(
 		Menu.buildFromTemplate([
+			...updateTrayItems(),
 			{
 				label:
 					(objectFactory.getStateTracker().overlayHidden ? "Show Overlay" : "Hide Overlay") +
@@ -120,6 +96,21 @@ function buildTrayMenu(mainWindow: BrowserWindow) {
 			},
 		])
 	);
+}
+
+/** "Restart to update" / "Download" at the top of the tray menu when a newer version exists */
+function updateTrayItems(): Electron.MenuItemConstructorOptions[] {
+	const update = updateService.getUpdateInfo();
+	if (!update.latestVersion) return [];
+	let item: Electron.MenuItemConstructorOptions;
+	if (update.readyToInstall) {
+		item = { label: `Restart to update to v${update.latestVersion}`, click: () => updateService.installNow() };
+	} else if (update.isPortable) {
+		item = { label: `Download v${update.latestVersion}`, click: () => shell.openExternal(update.releaseUrl) };
+	} else {
+		item = { label: `Downloading v${update.latestVersion}...`, enabled: false };
+	}
+	return [item, { type: "separator" }];
 }
 
 /** The overlay is click-through unless settings are open. Mouse moves are always forwarded to
@@ -239,6 +230,17 @@ async function createWindow() {
 
 	registerGlobalHotkeys(mainWindow);
 
+	// New version on GitHub: tell the overlay (settings) and update the tray menu
+	updateService.onChange((updateInfo) => {
+		if (!mainWindow.isDestroyed()) ipcWebContentsSend("updateInfo", mainWindow.webContents, updateInfo);
+		buildTrayMenu(mainWindow);
+		tray?.setToolTip(
+			`Path Of Levelling 2 v${app.getVersion()}` +
+				(updateInfo.latestVersion ? ` - v${updateInfo.latestVersion} available` : "")
+		);
+	});
+	updateService.start();
+
 	OverlayController.events.addListener("focus", async () => {
 		// When the overlay gains focus, if the user had settings open (i.e. window
 		// is interactable), the overlay will be recreated WITHOUT interaction.
@@ -292,6 +294,11 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 	ipcMainHandle("saveOverlayOpacity", async (_, overlayOpacity) => {
 		objectFactory.getSettingsService().saveOverlayOpacity(overlayOpacity);
 	});
+
+	// Updates
+	ipcMainHandle("getUpdateInfo", async (_) => updateService.getUpdateInfo());
+	ipcMainHandle("postCheckForUpdates", async (_) => updateService.check());
+	ipcMainHandle("postInstallUpdate", async (_) => updateService.installNow());
 
 	// Hide/show the whole overlay
 	ipcMainHandle("getIsOverlayHidden", async (_) => {

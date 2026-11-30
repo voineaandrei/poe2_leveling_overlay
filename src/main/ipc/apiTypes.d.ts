@@ -46,6 +46,12 @@ type channelReturnTypeMapping = {
 
 	Hotkeys: HotkeyEvent;
 
+	// Updates
+	getUpdateInfo: UpdateInfoDto;
+	postCheckForUpdates: UpdateInfoDto;
+	postInstallUpdate: void;
+	updateInfo: UpdateInfoDto;
+
 	// Gem Settings
 	getGemSettingsState: GemSettingsDto;
 	postBuildSelected: GemSettingsDto;
@@ -141,6 +147,24 @@ type channelRequestTypeMapping = {
 };
 
 // --- Settings --- //
+/** Is there a newer version on GitHub? (see UpdateService) */
+type UpdateInfoDto = {
+	currentVersion: string;
+	/** Newer version found on GitHub, null = none (or not checked yet) */
+	latestVersion: string | null;
+	/** Release page to download it from */
+	releaseUrl: string;
+	/** Installed version: the update is downloaded, "Restart to update" installs it */
+	readyToInstall: boolean;
+	/** The portable exe can't update itself - the user downloads the new one */
+	isPortable: boolean;
+	/** False when running from source (npm run dev) - nothing is checked */
+	canCheck: boolean;
+	checking: boolean;
+	/** Last check failed (e.g. no internet), "" = fine */
+	error: string;
+};
+
 type HotkeyEvent = {
 	hotkey:
 	| "ToggleSettings"

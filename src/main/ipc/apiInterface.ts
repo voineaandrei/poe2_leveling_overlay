@@ -34,6 +34,14 @@ declare global {
 			/** Flips it, returns the new value (true = collapsed) */
 			postToggleActNotesCollapsed: () => Promise<boolean>;
 
+			// Updates from GitHub releases
+			getUpdateInfo: () => Promise<UpdateInfoDto>;
+			/** Looks for a newer version now */
+			postCheckForUpdates: () => Promise<UpdateInfoDto>;
+			/** Closes the app and installs the downloaded update (installed version only) */
+			postInstallUpdate: () => void;
+			subscribeToUpdateInfo: (callback: (updateInfo: UpdateInfoDto) => void) => void;
+
 			// Customisable hotkeys
 			getHotkeys: () => Promise<HotkeySettingsDto>;
 			/** Saves + re-registers the hotkeys, returns what is now active and what failed */

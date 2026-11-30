@@ -57,6 +57,15 @@ electron.contextBridge.exposeInMainWorld("electron", {
 	saveOverlayToggleButtonPosition: async (position) =>
 		ipcRendererInvokePost("saveOverlayToggleButtonPosition", position),
 
+	getUpdateInfo: async () => ipcRendererInvokeGet("getUpdateInfo"),
+	postCheckForUpdates: async () => ipcRendererInvokeGet("postCheckForUpdates"),
+	postInstallUpdate: async () => ipcRendererInvokeGet("postInstallUpdate"),
+	subscribeToUpdateInfo: (callback) => {
+		return ipcRendererOn("updateInfo", (_, args: UpdateInfoDto) => {
+			callback(args);
+		});
+	},
+
 	getHotkeys: async () => ipcRendererInvokeGet("getHotkeys"),
 	getActNotesCollapsed: async () => ipcRendererInvokeGet("getActNotesCollapsed"),
 	postResetReceivedRewards: async () => ipcRendererInvokeGet("postResetReceivedRewards"),

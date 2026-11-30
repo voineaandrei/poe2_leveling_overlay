@@ -4,7 +4,7 @@
 	"author": "Kami Guru",
 	"repository": "https://github.com/voineaandrei/poe2_leveling_overlay",
 	"private": true,
-	"version": "0.1.46",
+	"version": "0.1.47",
 	"type": "module",
 	"main": "dist-electron/main.js",
 	"postinstall": "electron-builder install-app-deps",
