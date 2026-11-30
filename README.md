@@ -59,7 +59,4 @@ The installer looks for updates in the repo set under `"publish"` in `package.js
  - Updates are only checked on startup and installed when the app closes
  - Show the diff between gem setups (new / upgraded / removed gems)
  - Hide images/notes/gem setups after a set time in each zone
- - Put the overlay on a second monitor
-
-## Credits
-Made by Kami Guru ([original repo](https://github.com/Kami-Guru/path-of-levelling-2)). To support the original author: https://ko-fi.com/kamiguru
+ - Put the overlay on a second monito
