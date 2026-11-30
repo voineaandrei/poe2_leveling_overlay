@@ -2,9 +2,6 @@
 
 A levelling overlay for Path Of Exile 2
 
-## Documentation
-To see the full documentation, including the quick start guide, go here: https://kami-guru.github.io/path-of-levelling-2/
-
 ## Features
 Feature List:
  - Display Act and Zone notes that automatically update when changing zone
