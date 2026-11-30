@@ -1,15 +1,39 @@
-import { electron } from 'process';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useLayoutEffect } from 'react';
+import { HotkeySettings } from './HotkeySettings';
+
+const OPACITY_SLIDERS: { key: keyof OverlayOpacityDto; label: string }[] = [
+    { key: 'zoneNotes', label: 'Zone notes' },
+    { key: 'layoutImages', label: 'Layout images' },
+    { key: 'levelTracker', label: 'Level tracker' },
+    { key: 'gemTracker', label: 'Gem tracker' },
+];
+
+const FONT_SIZE_SLIDERS: { key: keyof OverlayFontSizesDto; label: string }[] = [
+    { key: 'zoneNotes', label: 'Zone notes' },
+    { key: 'levelTracker', label: 'Level tracker' },
+    { key: 'gemTracker', label: 'Gem tracker' },
+];
 
 export function GeneralSettingsComponent({
     fontSize,
     setFontSizeFunction,
+    overlayOpacity,
+    setOverlayOpacityFunction,
+    overlayFontSizes,
+    setOverlayFontSizesFunction,
+    onDirtyChange,
 }: {
     fontSize: number;
     setFontSizeFunction: (n: number) => void;
+    overlayOpacity: OverlayOpacityDto;
+    setOverlayOpacityFunction: (o: OverlayOpacityDto) => void;
+    overlayFontSizes: OverlayFontSizesDto;
+    setOverlayFontSizesFunction: (s: OverlayFontSizesDto) => void;
+    onDirtyChange?: (isDirty: boolean) => void;
 }) {
     // Setting up the Client Path inputs
     const [clientPath, setClientPath] = useState('');
+    const [savedClientPath, setSavedClientPath] = useState('');
     const [isClientPathSaveClicked, setIsClientPathSaveClicked] = useState(false);
     const [isClientWatcherActive, setIsClientWatcherActive] = useState(Boolean);
 
@@ -17,7 +41,7 @@ export function GeneralSettingsComponent({
     // is actually stored.
     const handleClientPathChange = (event: any) => {
         setClientPath(event.target.value);
-        setIsClientPathSaveClicked(true);
+        setIsClientPathSaveClicked(false);
     };
 
     // Setting up the Font Size inputs
@@ -39,6 +63,7 @@ export function GeneralSettingsComponent({
     useEffect(() => {
         window.electron.getClientPath().then((clientPath) => {
             setClientPath(clientPath);
+            setSavedClientPath(clientPath);
         });
     }, []);
 
@@ -48,7 +73,22 @@ export function GeneralSettingsComponent({
         window.electron.saveClientPath(clientPath).then((isWatcherActive) => {
             setIsClientWatcherActive(isWatcherActive);
             setIsClientPathSaveClicked(true);
+            setSavedClientPath(clientPath);
         });
+    };
+
+    // Unsaved = typed a font size or Client.txt path but didn't press Save
+    const isDirty = fontSizeInput !== String(fontSize) || clientPath !== savedClientPath;
+
+    useLayoutEffect(() => {
+        onDirtyChange?.(isDirty);
+    }, [isDirty, onDirtyChange]);
+
+    useEffect(() => () => onDirtyChange?.(false), [onDirtyChange]);
+
+    // Opacity sliders apply (and save) immediately so you can see the result live
+    const handleOpacityChange = (key: keyof OverlayOpacityDto, percent: number) => {
+        setOverlayOpacityFunction({ ...overlayOpacity, [key]: percent / 100 });
     };
 
     // Get initial state for whether or not the client log reader was attached.
@@ -95,15 +135,70 @@ export function GeneralSettingsComponent({
                     Save
                 </button>
             </div>
+            <div className="OpacitySettingsWrapper">
+                <h3>Font Size per Box</h3>
+                <p className="OpacitySettingsHint">Applied live. "Default" uses the Font Size above.</p>
+                {FONT_SIZE_SLIDERS.map(({ key, label }) => {
+                    const size = overlayFontSizes[key] ?? 0;
+                    return (
+                        <div className="OpacitySliderRow" key={key}>
+                            <label className="OpacitySliderLabel" htmlFor={`font-size-${key}`}>
+                                {label}
+                            </label>
+                            <input
+                                id={`font-size-${key}`}
+                                className="OpacitySlider"
+                                type="range"
+                                min={6}
+                                max={40}
+                                step={1}
+                                value={size > 0 ? size : fontSize}
+                                onChange={(e) =>
+                                    setOverlayFontSizesFunction({ ...overlayFontSizes, [key]: Number(e.target.value) })
+                                }
+                            />
+                            <span className="OpacitySliderValue">{size > 0 ? `${size}px` : 'Default'}</span>
+                            {size > 0 && (
+                                <button
+                                    className="FontSizeResetButton"
+                                    onClick={() => setOverlayFontSizesFunction({ ...overlayFontSizes, [key]: 0 })}
+                                    title="Use the main Font Size again"
+                                >
+                                    Reset
+                                </button>
+                            )}
+                        </div>
+                    );
+                })}
+            </div>
+            <div className="OpacitySettingsWrapper">
+                <h3>Background Opacity</h3>
+                <p className="OpacitySettingsHint">Only the grey background fades; text stays fully visible. 0% = fully transparent.</p>
+                {OPACITY_SLIDERS.map(({ key, label }) => {
+                    const percent = Math.round((overlayOpacity[key] ?? 0.7) * 100);
+                    return (
+                        <div className="OpacitySliderRow" key={key}>
+                            <label className="OpacitySliderLabel" htmlFor={`opacity-${key}`}>
+                                {label}
+                            </label>
+                            <input
+                                id={`opacity-${key}`}
+                                className="OpacitySlider"
+                                type="range"
+                                min={0}
+                                max={100}
+                                step={5}
+                                value={percent}
+                                onChange={(e) => handleOpacityChange(key, Number(e.target.value))}
+                            />
+                            <span className="OpacitySliderValue">{percent}%</span>
+                        </div>
+                    );
+                })}
+            </div>
             <div className="HotkeysWrapper">
                 <h3>Hotkeys</h3>
-                <div className="HotkeysRow">
-                    <p>Show/hide settings: Ctrl+Alt+s</p>
-                    <p>Show/hide zone notes: Ctrl+Alt+z</p>
-                    <p>Show/hide layout images: Ctrl+Alt+i</p>
-                    <p>Show/hide level tracker: Ctrl+Alt+l</p>
-                    <p>Show/hide gem tracker: Ctrl+Alt+g</p>
-                </div>
+                <HotkeySettings />
             </div>
             <div className="ClientPathUpdaterWrapper">
                 <h3>Enter your Client.txt Path here</h3>

@@ -1,5 +1,7 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useLayoutEffect } from "react";
 import { LockNoteOption, ZoneNote } from "../../../main/zodSchemas/schemas";
+import { AutoResizeTextarea } from "./AutoResizeTextarea";
+import { confirmDiscardChanges, isSameJson } from "./unsavedChanges";
 
 function getLockButtonProps(lockNoteOption: LockNoteOption): {
     label: string;
@@ -32,16 +34,34 @@ function getLockButtonProps(lockNoteOption: LockNoteOption): {
     }
 }
 
-export function ZoneNotesSettingsComponent() {
+export function ZoneNotesSettingsComponent({
+    onDirtyChange,
+}: {
+    onDirtyChange?: (isDirty: boolean) => void;
+}) {
     const [selectedBuild, setSelectedBuild] = useState("");
     const [allBuildNames, setAllBuildNames] = useState<string[]>([]);
     const [addingBuild, setAddingBuild] = useState(false);
     const [newBuildName, setNewBuildName] = useState("");
     const [buildToCopyName, setBuildToCopyName] = useState<string>("");
 
+    // savedZoneNotes = what is stored for the build, editableZoneNotes = what is on screen
+    const [savedZoneNotes, setSavedZoneNotes] = useState<ZoneNote[]>([]);
     const [editableZoneNotes, setEditableZoneNotes] = useState<ZoneNote[]>([]);
-    const textareaRefs = React.useRef<{ [zoneCode: string]: HTMLTextAreaElement | null; }>({});
-    const containerRef = useRef<HTMLDivElement | null>(null);
+
+    const isDirty = !isSameJson(savedZoneNotes, editableZoneNotes);
+
+    useLayoutEffect(() => {
+        onDirtyChange?.(isDirty);
+    }, [isDirty, onDirtyChange]);
+
+    // Page unmount = nothing unsaved left on this page
+    useEffect(() => () => onDirtyChange?.(false), [onDirtyChange]);
+
+    const setNotesFromResponse = (response: ZoneNotesSettingsDto) => {
+        setSavedZoneNotes(response.allZoneNotes || []);
+        setEditableZoneNotes(response.allZoneNotes || []);
+    };
 
     // Load initial zone names & notes from main
     useEffect(() => {
@@ -53,25 +73,34 @@ export function ZoneNotesSettingsComponent() {
             setSelectedBuild(response.buildName);
             setAllBuildNames(response.allBuildNames);
 
-            setEditableZoneNotes(response.allZoneNotes || []);
+            setNotesFromResponse(response);
         });
     }, []);
 
     const handleBuildDropdownSelection = (event: React.ChangeEvent<HTMLSelectElement>) => {
         const value = event.target.value;
         if (value === "__add__") {
+            // Creating a build switches to it, so unsaved edits on this build would be lost
+            if (!confirmDiscardChanges(isDirty)) return;
             setAddingBuild(true);
             setNewBuildName("");
         } else {
+            if (!addingBuild && !confirmDiscardChanges(isDirty)) return;
             setAddingBuild(false);
+            setBuildToCopyName("");
             // Post the change to main process and get back the new build selected
-            window.electron.postBuildSelectedFromZoneNotes(event.target.value).then((response) => {
+            window.electron.postBuildSelectedFromZoneNotes(value).then((response) => {
                 setSelectedBuild(response.buildName);
                 setAllBuildNames(response.allBuildNames);
 
-                setEditableZoneNotes(response.allZoneNotes || []);
+                setNotesFromResponse(response);
             });
         }
+    };
+
+    const handleCancelAddBuild = () => {
+        setAddingBuild(false);
+        setNewBuildName("");
     };
 
     const handleAddBuild = () => {
@@ -81,8 +110,9 @@ export function ZoneNotesSettingsComponent() {
             setAllBuildNames(response.allBuildNames);
             setAddingBuild(false);
             setNewBuildName("");
+            setBuildToCopyName("");
 
-            setEditableZoneNotes(response.allZoneNotes || []);
+            setNotesFromResponse(response);
         });
     };
 
@@ -94,7 +124,8 @@ export function ZoneNotesSettingsComponent() {
             window.electron.postDeleteBuildFromZoneNotes(selectedBuild).then((response) => {
                 setSelectedBuild(response.buildName);
                 setAllBuildNames(response.allBuildNames);
-                setEditableZoneNotes(response.allZoneNotes || []);
+                setBuildToCopyName("");
+                setNotesFromResponse(response);
             });
         }
     };
@@ -107,12 +138,13 @@ export function ZoneNotesSettingsComponent() {
 
         // Save notes in main process and use returned state to refresh local state
         window.electron.saveZoneNotesForBuild(payload).then((response) => {
-            setEditableZoneNotes(response.allZoneNotes);
+            setNotesFromResponse(response);
         });
     };
 
     const handleCopyZoneNotesFromBuild = () => {
         if (!buildToCopyName || buildToCopyName === selectedBuild) return;
+        if (!confirmDiscardChanges(isDirty)) return;
 
         const payload = {
             buildName: selectedBuild,
@@ -120,17 +152,19 @@ export function ZoneNotesSettingsComponent() {
         };
 
         window.electron.postCopyZoneNotesFromBuild(payload).then((response) => {
-            setEditableZoneNotes(response.allZoneNotes || []);
+            setNotesFromResponse(response);
         });
     };
 
     /** Handle resetting the notes for an Zone */
     const handleResetZone = (zoneCode: string) => {
         // Ask main process to reset this zone to default, then update ONLY that zone in local state
+        // (the reset is saved immediately in main, so update the saved copy too)
         window.electron.postResetZoneNoteForZone(zoneCode).then((defaultZoneNoteForZone) => {
-            const zoneNotesWithDefault = editableZoneNotes.map((zoneNote) =>
+            const withDefault = (notes: ZoneNote[]) => notes.map((zoneNote) =>
                 zoneNote.zoneCode === defaultZoneNoteForZone.zoneCode ? defaultZoneNoteForZone : zoneNote);
-            setEditableZoneNotes(zoneNotesWithDefault);
+            setEditableZoneNotes(withDefault);
+            setSavedZoneNotes(withDefault);
         });
     };
 
@@ -167,38 +201,8 @@ export function ZoneNotesSettingsComponent() {
             }));
 
         setEditableZoneNotes(newNotes);
-        setTimeout(() => autoResize(zoneCode), 0); // Wait for DOM update
     };
 
-    const autoResize = (zoneCode: string) => {
-        const ref = textareaRefs.current[zoneCode];
-        const container = containerRef.current;
-        if (ref && container) {
-            // Save parent scroll position
-            const prevScrollTop = container.scrollTop;
-            const prevScrollHeight = container.scrollHeight;
-
-            // Save caret position
-            const { selectionStart, selectionEnd } = ref;
-
-            ref.style.height = 'auto';
-            ref.style.height = ref.scrollHeight + 'px';
-
-            // Restore caret position
-            ref.selectionStart = selectionStart;
-            ref.selectionEnd = selectionEnd;
-
-            // Adjust scroll so the caret stays in view, but don't jump to top
-            const scrollDiff = container.scrollHeight - prevScrollHeight;
-            if (scrollDiff > 0) {
-                container.scrollTop = prevScrollTop + scrollDiff;
-            }
-        }
-    };
-
-    useEffect(() => {
-        editableZoneNotes.forEach((zoneNote) => autoResize(zoneNote.zoneCode));
-    }, [editableZoneNotes]);
 
     const renderZoneNoteBlock = (zoneNote: ZoneNote) => {
         const lockButton = getLockButtonProps(zoneNote.lockNoteOption);
@@ -206,12 +210,10 @@ export function ZoneNotesSettingsComponent() {
             <div key={zoneNote.zoneCode} className="ZoneNotesSettingsBlock">
                 <label>{zoneNote.zoneName}</label>
                 <label>
-                    <textarea
-                        ref={el => { textareaRefs.current[zoneNote.zoneCode] = el; }}
+                    <AutoResizeTextarea
                         value={zoneNote.notes ?? ""}
                         onChange={(e) => handleNoteChange(zoneNote.zoneCode, e.target.value)}
                         className="ZoneNotesSettingsTextarea"
-                        style={{ overflow: "hidden", resize: "vertical" }}
                     />
                 </label>
                 <button
@@ -236,8 +238,14 @@ export function ZoneNotesSettingsComponent() {
     };
 
     return (
-        <div className="ZoneNotesSettingsComponent" ref={containerRef}>
+        <div className="ZoneNotesSettingsComponent">
             <h3>Zone Notes</h3>
+            <p className="NotesFormattingHint">
+                Formatting: start a line with <b># </b> for a heading or <b>! </b> for something
+                important. Exits (Exit &gt; Zone, Waypoint &gt; Zone), rewards (2 Passive Points,
+                10% Cold Res, Lvl 1 Support), what to kill (Kill Beira, red), OPTIONAL ZONE and [Optional] lines are
+                highlighted automatically.
+            </p>
 
             {/* Row at the top for selecting/adding/deleting build */}
             <div className="ZoneNotesSettingsBuildRow">
@@ -264,6 +272,7 @@ export function ZoneNotesSettingsComponent() {
                         Delete Build
                     </button>
                 )}
+                {!addingBuild && isDirty && <span className="UnsavedChangesBadge">Unsaved changes</span>}
             </div>
 
             {/* Copy Zone Notes From section */}
@@ -299,8 +308,10 @@ export function ZoneNotesSettingsComponent() {
                         type="text"
                         value={newBuildName}
                         onChange={(e) => setNewBuildName(e.target.value)}
+                        onKeyDown={(e) => e.key === "Enter" && handleAddBuild()}
                         placeholder="Enter new build name"
                         className="ZoneNotesSettingsAddBuildInput"
+                        autoFocus
                     />
                     <button
                         className="ZoneNotesSettingsAddBuildButton"
@@ -311,18 +322,29 @@ export function ZoneNotesSettingsComponent() {
                     >
                         Create
                     </button>
+                    <button className="ZoneNotesSettingsAddBuildButton" onClick={handleCancelAddBuild}>
+                        Cancel
+                    </button>
+                    <p className="NewBuildHint">
+                        The new build starts empty: no gem setups and the default act/zone notes.
+                    </p>
                 </div>
             )}
-            {/* List of text boxes to add Zone Notes */}
-            <div className="ZoneNotesSettingsBlocksContainer">
-                {editableZoneNotes.map(renderZoneNoteBlock)}
-            </div>
+            {/* List of text boxes to add Zone Notes - hidden while creating a build so the old
+                build's notes can't be mistaken for (or edited as) the new build's */}
+            {!addingBuild && (
+                <div className="ZoneNotesSettingsBlocksContainer">
+                    {editableZoneNotes.map(renderZoneNoteBlock)}
+                </div>
+            )}
 
-            <div className="ZoneNotesSettingsBanner">
-                <button className="ZoneNotesSettingsSaveButton" onClick={handleSaveZoneNotes}>
-                    Save
-                </button>
-            </div>
+            {!addingBuild && (
+                <div className="ZoneNotesSettingsBanner">
+                    <button className="ZoneNotesSettingsSaveButton" onClick={handleSaveZoneNotes}>
+                        {isDirty ? "Save *" : "Save"}
+                    </button>
+                </div>
+            )}
         </div>
     );
 }

@@ -2,7 +2,7 @@
 	"name": "path-of-levelling-2",
 	"productName": "Path Of Levelling 2",
 	"author": "Kami Guru",
-	"repository": "https://github.com/JaredRabie/path-of-levelling-2",
+	"repository": "https://github.com/voineaandrei/poe2_leveling_overlay",
 	"private": true,
 	"version": "0.1.45",
 	"type": "module",
@@ -10,6 +10,8 @@
 	"postinstall": "electron-builder install-app-deps",
 	"publish": {
 		"provider": "github",
+		"owner": "voineaandrei",
+		"repo": "poe2_leveling_overlay",
 		"releaseType": "release"
 	},
 	"scripts": {

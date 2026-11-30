@@ -1,7 +1,8 @@
+import { overlayBackgroundStyle } from '../overlayBackground';
 import { useEffect, useState } from 'react';
 import { Rnd } from 'react-rnd';
 
-export function LayoutImagesComponent(props: { sharedZoneCode: any }) {
+export function LayoutImagesComponent(props: { sharedZoneCode: any; opacity?: number }) {
 	const [filePaths, setFilePaths] = useState(['']);
 
 	// Get initial state - this is required for layout images to appear when the component
@@ -109,7 +110,7 @@ export function LayoutImagesComponent(props: { sharedZoneCode: any }) {
 					<button onClick={() => setMoveMode(false)}>Done</button>
 				</div>
 			)}
-			<div className="LayoutImages">
+			<div className="LayoutImages" style={overlayBackgroundStyle(props.opacity)}>
 				{filePaths.map(function (filePath: string) {
 					if (filePath != '') {
 						return (

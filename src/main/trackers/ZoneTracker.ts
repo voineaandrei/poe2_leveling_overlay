@@ -79,6 +79,7 @@ export class ZoneTracker {
 			allZonesInAct: this.allZonesInAct,
 			actNotes: this.actNotes,
 			zoneNotes: this.zoneNotes,
+			receivedActNoteLines: objectFactory.getRewardTracker().getReceivedLinesForAct(this.actName),
 		};
 	}
 

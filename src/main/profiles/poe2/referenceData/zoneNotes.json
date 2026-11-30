@@ -3,27 +3,27 @@
 		{
 			"lockNoteOption": "unlocked",
 			"actName": "Act 1",
-			"notes": "Clearfell       - Beira         - 10% Cold Res\nHunting Ground  - Crowbell Boss - 2 Passive Points\nFreythorn - King In The Mists - 30 Spirit + Lvl4 Spirit Gem\nOgham Farmlands - Una's Lute    - 2 Passive Points\nOgham Manor     - Candlemass    - +20 Life\n\nCtrl+Alt+S to open settings and drag/scale windows\n\nCheck Vendor at level up for\nMovespeed boots - Max 10% this Act\nNew Weapon\nPotions: Lvl 4, 10, 16, 23\nAct and Zone Notes are this wide----------------------------"
+			"notes": "Clearfell       - Beira         - 10% Cold Res\nHunting Ground  - Crowbell Boss - 2 Passive Points\nFreythorn - King In The Mists - 30 Spirit + Lvl4 Spirit Gem\nOgham Farmlands - Una's Lute    - 2 Passive Points\nOgham Manor     - Candlemass    - +20 Life\n\n10% MS Boots\nFlasks lvl: 4, 10, 16, 23"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"actName": "Act 2",
-			"notes": "Traitor's Passage    - Balbala      - Ascendancy\nKeth                 - Kabala       - 2 Passive Points\nValley Of The Titans - Ancient Vows - Choice\nDeshar               - Final Letter - 2 Passive Points\nSpires Of Deshar - Sisters Of Garukhan - 10% Light res\n\nCheck Vendor at level up for\nMovespeed boots - Max 15% this Act\nNew Weapon\nPotions: Lvl 23, 30, 40"
+			"notes": "Traitor's Passage    - Balbala      - Ascendancy\nKeth                 - Kabala       - 2 Passive Points\nValley Of The Titans - Ancient Vows - Choice\nDeshar               - Final Letter - 2 Passive Points\nSpires Of Deshar - Sisters Of Garukhan - 10% Light res\n\n15% MS Boots\nFlasks lvl: 23, 30, 40"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"actName": "Act 3",
-			"notes": "Sandswept Marsh - Orok Campfire     - Lesser Jeweller's\nJungle Ruins    - Mighty Silverfist - 2 Passive Points\nVenom Crypts    - Venom Draught     - Choice\nAzak Bog        - Ignagduk - 30 Spirit / Lvl10 spirit gem\nJiquani's Machinarium - Blackjaw    - +10% Fire res\nAggorat         - Blood Sacrifice   - 2 Passive Points\n\nCheck Vendor at level up for\nMovespeed boots - Max 20% this Act\nNew Weapon\nPotions: Lvl 30, 40, 50"
+			"notes": "Sandswept Marsh - Orok Campfire     - Lesser Jeweller's\nJungle Ruins    - Mighty Silverfist - 2 Passive Points\nVenom Crypts    - Venom Draught     - Choice\nAzak Bog        - Ignagduk - 30 Spirit / Lvl10 spirit gem\nJiquani's Machinarium - Blackjaw    - +10% Fire res\nAggorat         - Blood Sacrifice   - 2 Passive Points\n\n20% MS Boots\nFlasks lvl: 30, 40, 50"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"actName": "Act 4",
-			"notes": "Journey's End           - +2 Passives\nHalls of the Dead       - +5 for each Res or Stat \nHalls of the Dead       - 5% Increased Max Mana\nTrials of the Ancestors - +2 Passives\nAbandoned Prison        - Life/Mana Flask Recovery\nArastas - Evening Bell  - 3 Exalted Orbs\n\nEye of Hinekora when you free Matiki\nKedge Bay > Whakapanu > Prison > Arastas > Ngakanu\nShrike Island/Isle of Kin (maybe optional)\n\nCheck Vendor at level up for\nMovespeed boots - Max 25% this Act\nPotions: Lvl 40, 50, 60"
+			"notes": "Journey's End           - +2 Passives\nHalls of the Dead       - +5 for each Res or Stat \nHalls of the Dead       - 5% Increased Max Mana\nTrials of the Ancestors - +2 Passives\nAbandoned Prison        - Life/Mana Flask Recovery\nArastas - Evening Bell  - 3 Exalted Orbs\n\nEye of Hinekora when you free Matiki\nKedge Bay > Whakapanu > Prison > Arastas > Ngakanu\nShrike Island/Isle of Kin (maybe optional)\n\n25% MS Boots\nFlasks lvl: 40, 50, 60"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"actName": "Interludes",
-			"notes": "No zone notes for Interludes :( change the zone to \nsee the bonuses each Interlude gives to choose your\nown order to do the Interludes\n\nCompleting all Interludes gives +2 Passives\n\nCheck Vendor at level up for\nMovespeed boots - Max 25% in Interludes\nPotions cap out at required level 60"
+			"notes": "No zone notes for Interludes :( change the zone to \nsee the bonuses each Interlude gives to choose your\nown order to do the Interludes\n\nCompleting all Interludes gives +2 Passives\n\n25% MS Boots\nFlasks cap at lvl 60"
 		}
 	],
 	"zoneNotes": [
@@ -31,415 +31,415 @@
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G1_1",
 			"zoneName": "The Riverbank",
-			"notes": "Kill Hillock and Exit > Town\n\nThank you for using Path Of Levelling 2!"
+			"notes": "! Kill The Bloated Miller, Exit > Town"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G1_2",
 			"zoneName": "Clearfell",
-			"notes": "[Optional] Mud Burrow boss has Lvl 2 Skill + Lvl 1 Support\n\nMinimap shows a grey-ish path to Mud Burrow if you don't\nhave transparent terrain\n\nIf entering up/left and you immediately see a bridge, Beira\nand exit is on your side, Mud Burrow is other side\nOtherwise entering up/left means only one bridge, and all \npoints of interest are on the other side of the bridge\n\nIf entering up/right, anything could be anywhere, good luck\n\nExit > The Grelwood"
+			"notes": "! Kill Beira (10% Cold Res), Exit > The Grelwood\n\nEnter up/left + bridge right away: Beira & exit on\n  your side, Mud Burrow across the bridge\nEnter up/left, no bridge: everything is across it\nEnter up/right: could be anywhere, good luck\nMinimap: grey-ish path leads to Mud Burrow\n[Optional] Mud Burrow: kill Devourer for Lvl 1 Support"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G1_3",
 			"zoneName": "Mud Burrow",
-			"notes": "Skippable area, Devourer drops Lvl 2 Skill + quest reward\nLvl 1 Support\n\nBoss is directly left/right/up/down from the entrance"
+			"notes": "OPTIONAL ZONE\n! Kill Devourer (quest: Lvl 1 Support + 100 Gold)\n\nBoss is straight left/right/up/down from the entrance"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G1_4",
 			"zoneName": "The Grelwood",
-			"notes": "Four locations, always shaped like a diamond\n\nIf you find The Grim Tangle or The Red Vale, go in and grab \nthe waypoint before coming back\n\n1) The Grim Tangle - enter and get the waypoint\n2) Tree Of Souls + Waypoint\n3) Brambleghast - Lvl 1 Skill\n4) Areagne's Hut - optional potions + Lvl 1 Skill\n\nExit > The Red Vale, usually same corner as Brambleghast"
+			"notes": "! Kill Brambleghast (Lvl 1 Skill), Exit > The Red Vale\n\n4 spots, always in a diamond shape:\n  Tree Of Souls + Waypoint, Brambleghast,\n  The Grim Tangle, Areagne's Hut\nRed Vale exit: usually same corner as Brambleghast\nFound Grim Tangle / Red Vale? Enter, grab WP, come back\n[Optional] Kill Areagne (Lvl 1 Support), hut has flasks"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G1_5",
 			"zoneName": "The Red Vale",
-			"notes": "Usually a spiral pattern, try following the zone clockwise\nor counterclockwise with the wall just offscreen\n\nListen for music when altar is nearby\n\nOne altar may randomly spawn in the middle of the zone\n\nKill the boss, TP > Town, then Waypoint > The Grim Tangle"
+			"notes": "! Activate the 3 obelisks, kill The Rust King, TP > Town\n! Waypoint > The Grim Tangle\n\nUsually a spiral: follow the wall (just offscreen)\n  clockwise or counterclockwise\nMusic plays when an obelisk is nearby\nOne obelisk may spawn in the middle of the zone"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G1_6",
 			"zoneName": "The Grim Tangle",
-			"notes": "Go roughly up and left\n\nZone layout may be flipped vertically, so if you start north\ngo south\n\n[Optional] Rotten Druid drops a Lvl 1 Support\n\nExit > Cemetary Of The Eternals"
+			"notes": "! Go up/left, Exit > Cemetary Of The Eternals\n\nLayout may be flipped: if you start north, go south\n[Optional] Rotten Druid: Lvl 1 Support"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G1_7",
 			"zoneName": "Cemetary Of The Eternals",
-			"notes": "Zone layout may be rotated\nWall-follow around the zone, get both checkpoints first\nExits usually on opposite sides of the zone\n\nGrave on the edge of the zone could have an Iron Ring\n\nCheckpoint > Mausoleum Of The Praetor\n\nSecond time here Checkpoint > Tomb Of The Consort"
+			"notes": "! 1st: Checkpoint > Mausoleum Of The Praetor\n! 2nd: Checkpoint > Tomb Of The Consort\n\nWall-follow, grab both checkpoints first\nExits usually on opposite sides (layout may rotate)\n[Optional] Grave on the zone edge: maybe an Iron Ring"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G1_8",
 			"zoneName": "Mausoleum Of The Praetor",
-			"notes": "Draw a line from the exit through the tile in the middle of\nthe zone, boss is usually in that direction\n\nIf you enter at the bottom of the zone, boss could be on the\nright of the center\n\nKill the boss, Exit > Cemetary Of The Eternals\nThen Checkpoint > Tomb Of The Consort"
+			"notes": "! Kill Draven, Exit > Cemetary Of The Eternals\n! Then Checkpoint > Tomb Of The Consort\n\nBoss: draw a line from the exit through the middle tile\nEntered at the bottom? Boss may be right of center"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G1_9",
 			"zoneName": "Tomb Of The Consort",
-			"notes": "Boss is usually in north corner of the zone or in the middle\n\nFollow the corridors through the center of the zone\n\nTP > Town, Waypoint > Cemetary Of The Eternals for boss"
+			"notes": "! Kill Asinia, TP > Town\n! Waypoint > Cemetary Of The Eternals, kill Lachlann\n\nBoss usually in the north corner or the middle\nFollow the corridors through the center"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G1_11",
 			"zoneName": "Hunting Grounds",
-			"notes": "Follow the edge of the zone clockwise\n\nKill Crowbell for 2 Passive Points. If you find a giant pit\nthe boss is nearby\n\nIf you find Ogham Farmlands or Freythorn then go in, get the\nwaypoint and come back\n\nExit > Freythorn, or TP Town then Waypoint if you got it\n\nSecond time here Exit/TP > Ogham Farmlands"
+			"notes": "! Kill Crowbell (2 Passive Points)\n! Exit > Freythorn\n! 2nd: Exit/TP > Ogham Farmlands\n\nFollow the zone edge clockwise\nGiant pit = Crowbell is nearby\nFound Freythorn / Ogham Farmlands? Enter, grab WP, back\nHave the Freythorn WP? TP > Town and use it instead"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G1_12",
 			"zoneName": "Freythorn",
-			"notes": "This layout is busted, good luck.\n\nIf you find the final ritual without the other 3, there are\nwisps that point to the direction of the remaining rituals\n\nKill King In The Mist then TP > Town\nThen Waypoint > Hunting Grounds to Exit > Ogham Farmlands"
+			"notes": "! Kill King In The Mists (30 Spirit), TP > Town\n! Waypoint > Hunting Grounds, Exit > Ogham Farmlands\n\nLayout is busted, good luck\nFinal ritual before the other 3? Wisps point to the\n  remaining rituals"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G1_13_1",
 			"zoneName": "Ogham Farmlands",
-			"notes": "Usually go down and left, exit always on opposite wall from\nentrance\n\nLast layout image is the Una's Lute tile. Quest item is\nalways on the other side of the broken down caravans\n\nExit > Ogham Village"
+			"notes": "! Pick up Una's Lute (2 Passive Points)\n! Exit > Ogham Village\n\nUsually go down/left, exit on the wall opposite entrance\nLute is past the broken caravans (last layout image)"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G1_13_2",
 			"zoneName": "Ogham Village",
-			"notes": "Follow the edge of the zone north\n\nIf you find the boss before Renly's Tools take Checkpoint to\nthe entrance then wall-follow south\n\nKill The Executioner then Exit > The Manor Ramparts"
+			"notes": "! Pick up Renly's Tools, kill The Executioner\n! Exit > The Manor Ramparts\n\nFollow the zone edge north\nBoss before Renly's Tools? Checkpoint > entrance,\n  then wall-follow south"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G1_14",
 			"zoneName": "The Manor Ramparts",
-			"notes": "Layout could be flipped vertically! Usually go clockwise\n\n[Optional] Gallows on north wall has Lvl 1 Support, or south\nwall if layout is flipped"
+			"notes": "! Go clockwise (usually), Exit > Ogham Manor\n\nLayout may be flipped vertically!\n[Optional] Gallows: Lvl 1 Support (N wall, S if flipped)"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G1_15",
 			"zoneName": "Ogham Manor",
-			"notes": "Each floor has a bridge roughly in the middle, find that\nfirst\n\nFirst Floor usually up and right\n\nSecond and Third floors go in the opposite direction as \nprevious floor\n\nExit > Act 2!"
+			"notes": "! Kill Candlemass (+20 Life)\n! Kill Count Geonor (final boss), Exit > Act 2!\n\nEach floor: find the bridge in the middle first\nFloor 1: usually up/right\nFloors 2-3: opposite direction from the floor before"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G2_1",
 			"zoneName": "Vastiri Outskirts",
-			"notes": "Zone layout may be flipped, Boss is either down/left or \ndown/right, rougly Z shape\n\nStay on the tip of Rathbreaker's cliff to avoid spears\n\nKill Rathbreaker then TP to start and Exit > Town\nIn Town Caravan > The Halani Gates, don't need to talk to \nSekhema just get the ! over her head then Exit > Town\n\nIn Town Caravan > Mawdun Quarry"
+			"notes": "! Kill Rathbreaker, go back to start, Exit > Town\n! Caravan > The Halani Gates, Exit > Town\n! Caravan > Mawdun Quarry\n\nBoss down/left or down/right, rough Z (may be flipped)\nStand on the tip of Rathbreaker's cliff to dodge spears\nHalani Gates: just get the ! over Sekhema, no need to talk"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G2_10_1",
 			"zoneName": "Mawdun Quarry",
-			"notes": "Roughly Z Shape. If in doubt follow a wall\n\nExit > Mawdun Mine"
+			"notes": "! Exit > Mawdun Mine\n\nRoughly Z shape, if in doubt follow a wall"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G2_10_2",
 			"zoneName": "Mawdun Mine",
-			"notes": "Boss is usually directly north from entrance\n\nRECOMMEND Fire Res, boss can deal a lot of damage. Watch out\nfor mines\n\nExit > Traitor's Passage"
+			"notes": "! Kill Rudja, free Risu, Exit > Traitor's Passage\n\nFire Res recommended, boss hits hard\nBoss is usually straight north of the entrance\nWatch out for mines"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G2_2",
 			"zoneName": "Traitor's Passage",
-			"notes": "If you find Decree of Imprisonment lore item, follow pages\non the wall for Balbala, then the other direction for exit\n\nSix Sisters indicate you're going the right way. Could get\nreally early Six Sisters, there's a layout image for that\n\nExit > The Halani Gates"
+			"notes": "! Kill Balbala (Ascendancy), Exit > The Halani Gates\n\nDecree of Imprisonment lore: follow the wall pages to\n  Balbala, the other direction for the exit\nSix Sisters = right way (early Six Sisters: layout image)"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G2_3",
 			"zoneName": "The Halani Gates",
-			"notes": "Head to opposite corner from entrance\n\nRECOMMEND Lightning Resistance, Topaz Charm\n\nIn Town Caravan > Keth"
+			"notes": "! Kill Jamanra (opposite corner), Caravan > Keth\n\nLightning Res recommended, Topaz Charm"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G2_4_1",
 			"zoneName": "Keth",
-			"notes": "Wall-follow clockwise.\nIf you find exit before boss, Checkpoint > entrance and\n    wall-follow counter-clockwise\nIf you find exit before boss AGAIN, Checkpoint > entrance\n    and try the other two points in zone layout image\nThere is a head-shaped tile near boss, looks like a round \nburied building\n\nXP is great here\n\nExit > The Lost City"
+			"notes": "! Kill Kabala (2 Passive Points)\n! Exit > The Lost City\n\nWall-follow clockwise\nExit before boss? Checkpoint > entrance, counter-clockwise\nAgain? Checkpoint > entrance, try the other 2 layout spots\nBoss tile: round, head-shaped buried building\nGreat XP here"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G2_4_2",
 			"zoneName": "The Lost City",
-			"notes": "Zone is shaped like a diamond with bridges as the corners\n\nFirst bridge is either far left or far right of the first\n\"rectangle\"\n\n[Optional] There is a sarcophagus with Lvl 6/7 Skill\n\nExit > Buried Shrines"
+			"notes": "! Exit > Buried Shrines\n\nDiamond shape, bridges are the corners\n1st bridge: far left or far right of the first \"rectangle\"\nKabala Clan Relic is here or in Buried Shrines\n[Optional] Sarcophagus: Lvl 6/7 Skill"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G2_4_3",
 			"zoneName": "Buried Shrines",
-			"notes": "Zone is two rectangles joined by bridges\n\nThe direction the bridge points tells you where the boss is:\nSouth - North: boss is directly up\nNorth - South: boss is directly left\n\nBoss tile has V-shaped bridge facing north-east\n\n[Optional] Elemental Offering event drops a magic \ncold/fire/lightning res ring\n\nKill the boss, TP > Town then Caravan > Mastodon Badlands"
+			"notes": "! Kill Azarian, TP > Town, Caravan > Mastodon Badlands\n\nTwo rectangles joined by bridges, bridge direction = boss:\n  South-North bridge: boss straight up\n  North-South bridge: boss straight left\nBoss tile: V-shaped bridge facing north-east\n[Optional] Elemental Offering: magic res ring"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G2_5_1",
 			"zoneName": "Mastodon Badlands",
-			"notes": "Wall-follow the wall opposite the Waypoint\n\nAbyss in this area drops Jawbone (weapon mod)\nEffigy in this zone drops Lvl 1 Support\n\nExit > Lightless Passage\n\nSecond time here Exit > The Bone Pits"
+			"notes": "! 1st: Exit > Lightless Passage\n! 2nd: Exit > The Bone Pits\n\nWall-follow the wall opposite the Waypoint\nAbyss here drops Jawbone (weapon mod)\n[Optional] Effigy: Lvl 1 Support"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "Abyss_Intro",
 			"zoneName": "Lightless Passage",
-			"notes": "Well of Souls is always top-left\n\nExit > Well of Souls\nThen Waypoint > Mastodon Badlands"
+			"notes": "OPTIONAL ZONE\n! Exit > Well of Souls, then Waypoint > Mastodon Badlands\n\nWell of Souls is always top-left"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G2_5_2",
 			"zoneName": "The Bone Pits",
-			"notes": "Bone Arch near entrance to zone points directly to the boss\n\nKill boss then TP > Town and Caravan > Valley Of The Titans"
+			"notes": "! Kill Iktab & Ekbab, TP > Town\n! Caravan > Valley Of The Titans\n\nBone Arch near the entrance points straight to the boss\nSun Clan Relic may be here (for the Relic Altar)"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G2_6",
 			"zoneName": "Valley Of The Titans",
-			"notes": "Wall-follow either direction for seals and permanent buff,\nthird seal might be in the middle of the zone\n\nExit > The Titan Grotto"
+			"notes": "! Place both relics on the Relic Altar (Choice)\n! Activate the 3 seals, Exit > The Titan Grotto\n\nWall-follow either direction\n3rd seal may be in the middle of the zone\nRelics: Kabala (Lost City/Shrines), Sun (Bone Pits)"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G2_7",
 			"zoneName": "The Titan Grotto",
-			"notes": "Zone is shaped like a rectangle, follow the direction the \nbridge from the entrance takes to get to the opposite side\nBoss is on long straight bridge similar to entrance\n\nUsually stay in 12 o'clock for first phase and 3 o'clock for\nsecond phase\n\nKill boss then TP > Town, use Horn on North tip of Caravan \nThen Caravan > Deshar"
+			"notes": "! Kill Zalmarath, TP > Town\n! Use Horn on north tip of Caravan, Caravan > Deshar\n\nRectangle zone: follow the entrance bridge's direction\n  to the opposite side\nBoss is on a long straight bridge (like the entrance)\nFight: 12 o'clock in phase 1, 3 o'clock in phase 2"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G2_8",
 			"zoneName": "Deshar",
-			"notes": "Quest item is on the outside of one of the buildings\n\nExit is on the furthest edge of second area with buildings\n\nExit > Path Of Mourning"
+			"notes": "! Take Final Letter from Fallen Dekhara\n! Give it to Shambrin in town (2 Passive Points)\n! Exit > Path Of Mourning\n\nLetter is outside one of the buildings\nExit: far edge of the second area with buildings"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G2_9_1",
 			"zoneName": "Path Of Mourning",
-			"notes": "Area is unpredictable, try going to opposite corner of zone\nfrom entrance\n\nCan also try 3-3-3 method of going right for three bridges,\nup/right for three bridges, down/right for three bridges,\nrepeat "
+			"notes": "! Exit > The Spires Of Deshar\n\nUnpredictable: head to the corner opposite the entrance\nOr 3-3-3: 3 bridges right, 3 up/right, 3 down/right"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G2_9_2",
 			"zoneName": "The Spires Of Deshar",
-			"notes": "Don't forget the Sisters Of Garukhan!!!\nSisters should be in a G-shaped tile, use process of \nelimination to find it\n\nKill Tor Gul, TP > Town then Caravan > The Dreadnought"
+			"notes": "! Find Sisters Of Garukhan (10% Light Res), don't skip!\n! Kill Tor Gul, TP > Town, Caravan > The Dreadnought\n\nSisters are in a G-shaped tile, find it by elimination"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G2_12_1",
 			"zoneName": "The Dreadnought",
-			"notes": "Be patient, enemies jump behind you, easy to get swarmed\n\nGo roughtly up/left"
+			"notes": "! Go roughly up/left, Exit > Dreadnought Vanguard\n\nBe patient, enemies jump behind you, easy to get swarmed"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G2_12_2",
 			"zoneName": "Dreadnought Vanguard",
-			"notes": "Be patient, enemies jump behind you, easy to get swarmed\n\nRECOMMEND lightning resist\n\nGo roughtly up/left"
+			"notes": "! Go roughly up/left, kill Jamanra (final boss)\n\nLightning Res recommended\nBe patient, enemies jump behind you, easy to get swarmed"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G3_1",
 			"zoneName": "Sandswept Marsh",
-			"notes": "In swamp area kill Rootredge for Lvl 9 Skill Gem, usually in\nthe middle\n\nIn grass area Azak Campfire is on north or south of exit,\ndrops Lesser Jeweller's Orb\n\nExit > Town then Exit > Jungle Ruins"
+			"notes": "! Kill Rootdredge (Lvl 9 Skill)\n! Kill the Orok Campfire rare (Lesser Jeweller's)\n! Exit > Town, then Exit > Jungle Ruins\n\nRootdredge: swamp area, usually in the middle\nCampfire: grass area, north or south of the exit"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G3_3",
 			"zoneName": "Jungle Ruins",
-			"notes": "Three main locations:\n1) Infested Barrens - opposite wall from entrance\n2) The Venom Crypts - in one of 9 places arranged in a grid\n3) Silverfist - usually top third of zone, occasionally in\n    the middle\n\nIf you find The Venom Crypts go in, get waypoint, come back\n\nSteps:\n1. Start following the downward wall to find 2) or 3)\n2. From opposite side checkpoint to the start and wall \n    follow the other way to find 1)\n3. If you found all 3 locations then Exit > Infested Barrens\n4. Else scan back and forth through the zone starting from\n    top/left third of map\n\n[Optional] Jungle grave for a belt\n[Optional] Troubled Camp for a vendor\n\nExit > Infested Barrens"
+			"notes": "! Kill Mighty Silverfist (2 Passive Points)\n! Exit > Infested Barrens\n\n3 spots:\n  Infested Barrens: wall opposite the entrance\n  Venom Crypts: one of 9 spots in a grid (go in, grab WP)\n  Silverfist: usually top third, sometimes the middle\nRoute: follow the lower wall for Crypts / Silverfist,\n  then Checkpoint > start, other wall for the exit\nMissing some? Sweep the zone from the top/left third\n[Optional] Jungle grave: belt\n[Optional] Troubled Camp: vendor"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G3_2_1",
 			"zoneName": "Infested Barrens",
-			"notes": "All locations are on edges of zone so wall-follow to get all\ncheckpoints and The Matlan Waterways Waypoint\n\nExit > The Azak Bog\n\nSecond time here Exit > Chimeral Wetlands\n\nThird time here Exit > The Matlan Waterways"
+			"notes": "! 1st: Exit > The Azak Bog\n! 2nd: Exit > Chimeral Wetlands\n! 3rd: Exit > The Matlan Waterways\n\nEverything is on the edges: wall-follow for all\n  checkpoints + The Matlan Waterways Waypoint"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G3_7",
 			"zoneName": "The Azak Bog",
-			"notes": "Boss is generally in up-right quarter of the zone\n\nKill boss, TP > Town then Waypoint > Infested Barrens then\nCheckpoint > Chimeral Wetlands"
+			"notes": "OPTIONAL ZONE\n! Kill Ignagduk (30 Spirit), TP > Town\n! Waypoint > Infested Barrens\n! Checkpoint > Chimeral Wetlands\n\nBoss is usually in the top-right quarter"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G3_4",
 			"zoneName": "The Venom Crypts",
-			"notes": "If you spawn on the edge of the zone, corpse is always in\nthe middle, follow the wall opposite the entrance\n\nIf the corpse is not in the middle it can be in any corner,\ngood luck"
+			"notes": "OPTIONAL ZONE\n! Pick up Venom Draught (Choice) from the corpse\n\nSpawned on the zone edge? Corpse is in the middle,\n  follow the wall opposite the entrance\nNot in the middle? Any corner, good luck"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G3_5",
 			"zoneName": "Chimeral Wetlands",
-			"notes": "Wall-follow to the right\n\nJiquani's Machinarium always faces the left (right wall)\nTemple of Chaos always faces down (top wall)\n\nGet waypoint for ToC and Jiquani's Machinarium then \nExit > Jiquani's Machinarium"
+			"notes": "! Get Waypoints: Temple of Chaos + Machinarium\n! Kill Xyclucian, Exit > Jiquani's Machinarium\n\nWall-follow to the right\nJiquani's Machinarium faces left (on the right wall)\nTemple of Chaos faces down (on the top wall)"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G3_6_1",
 			"zoneName": "Jiquani's Machinarium",
-			"notes": "Listen to loot filer sounds if you have one, quest item will\nmake a sound before you can see it\n\nBlackjaw is in far left or far right of zone\n\nExit > Jiquani's Sanctum"
+			"notes": "! Kill Blackjaw (+10% Fire Res)\n! Exit > Jiquani's Sanctum\n\nBlackjaw: far left or far right of the zone\nLoot filter sound plays before you see the quest item"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G3_6_2",
 			"zoneName": "Jiquani's Sanctum",
-			"notes": "For second generator, respawn at checkpoint then walk away a\nbit, rinse and repeat until soul core spawns nearby\n\nCheckpoint to start of zone for boss\n\nKill boss then TP > Town then Waypoint > Infested Barrens to\nExit > The Matlan Waterways"
+			"notes": "! Power both generators, Checkpoint > start\n! Kill Zicoatl, TP > Town, Waypoint > Infested Barrens\n! Exit > The Matlan Waterways\n\n2nd generator: respawn at checkpoint, walk away a bit,\n  repeat until a soul core spawns nearby"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G3_2_2",
 			"zoneName": "The Matlan Waterways",
-			"notes": "RECOMMEND fire resist and patience\n\nFind the lever then TP > Town then Exit > The Drowned City"
+			"notes": "! Pull the lever, TP > Town, Exit > The Drowned City\n\nFire Res recommended, be patient"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G3_8",
 			"zoneName": "The Drowned City",
-			"notes": "Don't forget the waypoint at the start!\n\nGo up/right until you hit a wall, then down/right until you\nfind a large area with a checkpoint. This is an ambush\nExit the ambush then turn down/right then up/right for exit\n\nIf you see Molten Vault, enter to get the Waypoint, but you\ndon't need 3-to-1 until endgame so leave this zone for later\n\nExit > Apex Of Filth"
+			"notes": "! Take the Waypoint at the start!\n! Exit > Apex Of Filth\n\nUp/right to a wall, then down/right to a big area\n  with a checkpoint (ambush)\nAfter the ambush: down/right, then up/right to the exit\nMolten Vault? Grab its WP, do it after the campaign"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G3_9",
 			"zoneName": "The Molten Vault",
-			"notes": "Best to leave this zone for after Campaign for fastest clear\n\nGo up/left until you pull lever to cross the lava\nGo up/right, cross bridges and enter doors when stuck\nEventually you'll hit a wall, go bottom/right to reach boss"
+			"notes": "OPTIONAL ZONE\n! Skip for now, do it after the campaign\n\nKill Mektul (Lvl 10 Skill + Reforging Bench quest)\nUp/left until the lever, pull it to cross the lava\nUp/right: cross bridges, take doors when stuck\nAt the wall go down/right to the boss"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G3_11",
 			"zoneName": "Apex Of Filth",
-			"notes": "Zone moves approximately up/right or up/left\nHalfway point in the zone is a big arch, after that turn\nleft, then turn right, and continue to the end of the zone\nIf the boss isn't there, turn right again and keep checking\nthat end of the zone\n\nMy eyes :(\nKill the boss then TP > Town \nThen go down the big stairs again to Exit > Temple of Kopec"
+			"notes": "! Kill the Queen of Filth, TP > Town\n! Go down the big stairs, Exit > Temple of Kopec\n\nZone runs up/right or up/left\nAfter the big arch (halfway): left, then right, to the end\nBoss not there? Turn right again, check that end\nMy eyes :("
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G3_12",
 			"zoneName": "Temple of Kopec",
-			"notes": "Each floor is a triangle and the exit is in a corner\n\nDoor won't show on minimap until you're really close, don't\nturn away too early\n\nSecond floor has an unpassable hole, the boss room is on the\nother side of it. "
+			"notes": "! Find the exit in each floor's corner, kill Ketzuli\n\nEach floor is a triangle\nDoor shows on minimap only up close, don't turn early\nFloor 2: boss room is across the unpassable hole"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G3_14",
 			"zoneName": "Utzaal",
-			"notes": "Utzaal has same layout as The Drowned City\n\nFollow the path with the big tiles, boss is in the same \nplace that you were ambushed in The Drowned City\n\nGo up/right until you hit a wall, then down/right until you\nfind boss room\nAfter boss turn down/right then up/right for exit\n\nExit > Aggorat"
+			"notes": "! Kill boss, Exit > Aggorat\n\nSame layout as The Drowned City, follow the big tiles\nUp/right to a wall, down/right to the boss room\n  (where the Drowned City ambush was)\nAfter boss: down/right, then up/right to the exit"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G3_16",
 			"zoneName": "Aggorat",
-			"notes": "Find the gigantic area with altar with the enemies praying, \ngo through the arch to get to second half of zone\n\nIn the second half of zone do the sacrificial heart for \n2 Passive Points\n\nExit to the Black Chambers is diagonal from the altar area\nExit > The Black Chambers"
+			"notes": "! Offer the Sacrificial Heart (2 Passive Points)\n! Exit > The Black Chambers\n\nFind the huge altar area with praying enemies, go\n  through the arch to the second half (heart is there)\nPlace the heart on the altar, stab it with the dagger\nExit is diagonal from the altar area"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G3_17",
 			"zoneName": "The Black Chambers",
-			"notes": "Go left or right until you cross first bridge\n\nContinue in the same direction after the bridge to find \ncheckpoint with second bridge\n\nFollow the bridges that float out of the water\n\nKill Doriyani!"
+			"notes": "! Kill Doryani, kill final boss, end of Act 3!\n\nGo left or right until you cross the first bridge\nSame direction after it: checkpoint + second bridge\nFollow the bridges that float out of the water"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G4_1_1",
 			"zoneName": "Isle of Kin",
-			"notes": "Head in the opposite direction as the dock\nWhen you hit a wall, follow it\nExit > Volcanic Warrens"
+			"notes": "! Exit > Volcanic Warrens\n\nHead away from the dock, then follow the wall"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G4_1_2",
 			"zoneName": "Volcanic Warrens",
-			"notes": "Long and winding area, boss is at the very end of it\nKill the boss then TP > Town \nBy now you have ToTA and weapon so sail > Arastas"
+			"notes": "! Kill Krutog at the very end (frees Matiki)\n! TP > Town, Sail > Arastas\n\nLong, winding area\nYou should have ToTA + the weapon by now"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G4_2_1",
 			"zoneName": "Kedge Bay",
-			"notes": "Just keep following the zone to the end\nExit > Journey's End"
+			"notes": "! Follow the zone to the end, Exit > Journey's End"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G4_2_2",
 			"zoneName": "Journey's End",
-			"notes": "Winding area, keep following the zone to the end\nCheckpoint to start to fight Omniphobia\nTP > Town then Sail > Whakapanu"
+			"notes": "! Checkpoint > start\n! Kill Omniphobia (2 Passive Points + Lvl 13 Skill)\n! TP > Town, Sail > Whakapanu\n\nWinding area, follow it to the end, then checkpoint back"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G4_3_1",
 			"zoneName": "Whakapanu Island",
-			"notes": "Great XP here\nCan kill the Great White One for the shark fin, turn\nin at Ngakanu for a Skill, Spirit, OR Support gem\nExit > Singing Caverns"
+			"notes": "! Exit > Singing Caverns\n\nGreat XP here\n[Optional] Great White One: shark fin, turn in at\n  Ngakanu for a Skill, Spirit OR Support gem"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G4_3_2",
 			"zoneName": "Singing Caverns",
-			"notes": "The Beckoning Clam gives quest item for a Perlescent\nAmulet at Rog, generally worth finding\nSolved layout just follow the images\nKill the boss, TP > Town and Sail > Abandoned Prison"
+			"notes": "! Kill Diamora, TP > Town, Sail > Abandoned Prison\n\nSolved layout, just follow the images\nBeckoning Clam: quest item for a Pearlescent Amulet\n  at Rog, generally worth finding"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G4_4_1",
 			"zoneName": "Eye of Hinekora",
-			"notes": "Don't miss Navali's 5% Max Mana\nExit > Halls of the Dead"
+			"notes": "OPTIONAL ZONE\n! Get Navali's 5% Increased Max Mana\n! Exit > Halls of the Dead"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G4_4_2",
 			"zoneName": "Halls of the Dead",
-			"notes": "Don't miss all 3 Res/Stat tattoos\nFairly linear layout, kill the boss \nExit > Trial of the Ancestors"
+			"notes": "OPTIONAL ZONE\n! Get all 3 tattoos (+5 for each Res or Stat)\n! Kill Yama the White (2 Passive Points)\n! Exit > Trial of the Ancestors\n\nFairly linear layout"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G4_4_3",
 			"zoneName": "Trial of the Ancestors",
-			"notes": "Get the +2 Passives then TP > Town\nSail to the next island, follow the Act Notes"
+			"notes": "OPTIONAL ZONE\n! Talk to Navali at the top (2 Passive Points)\n! TP > Town, sail to the next island (see Act Notes)"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G4_5_1",
 			"zoneName": "Abandoned Prison",
-			"notes": "Find the Goddess of Justice then\nExit > Solitary Confinement"
+			"notes": "! Find Goddess of Justice (Life/Mana Flask Recovery)\n! Exit > Solitary Confinement"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G4_5_2",
 			"zoneName": "Solitary Confinement",
-			"notes": "Follow the wall the waves are hitting\nKill the boss then TP > Town\nIn Town start doing optional areas for Matiki/Weapon"
+			"notes": "! Kill The Prisoner, TP > Town\n! Then do the optional areas for Matiki / Weapon\n\nFollow the wall the waves are hitting"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G4_7",
 			"zoneName": "Shrike Island",
-			"notes": "Incredibly linear layout just keep moving forward\nKill the boss then TP > Town\nIn Town start doing optional areas for Matiki/Weapon"
+			"notes": "! Kill Scourge of the Skies, TP > Town\n! Then do the optional areas for Matiki / Weapon\n\nVery linear, just keep moving forward"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G4_8b",
 			"zoneName": "Arastas",
-			"notes": "1. Get out of town square, there is nothing here\n2. Hug top wall to get to Evening Bell\n3. [Optional] Morning Bell is opposite side of\n  Coastal Ridge as Evening Bell\n4. Follow the coastal ridge then through town to\n  kill boss and Exit > The Excavation"
+			"notes": "! Ring the Evening Bell (3 Exalted Orbs)\n! Kill Torvian, Exit > The Excavation\n\nLeave the town square, nothing there\nHug the top wall to reach Evening Bell\nThen follow the coastal ridge, through town to the boss\n[Optional] Morning Bell: 3 Regal Orbs, across the Ridge"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G4_10",
 			"zoneName": "The Excavation",
-			"notes": "Pick a wall and follow it all the way to the boss\nKill the boss and TP > Town to Sail > Ngakanu"
+			"notes": "! Kill Benedictus, TP > Town, Sail > Ngakanu\n\nPick a wall and follow it all the way to the boss"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G4_11_1a",
 			"zoneName": "Ngakanu",
-			"notes": "After leaving the main building follow the wall to\nExit > Heart of the Tribe"
+			"notes": "! Exit > Heart of the Tribe\n\nAfter the main building, follow the wall"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G4_11_2",
 			"zoneName": "Heart of the Tribe",
-			"notes": "Keep trying to head north, every time you see a \nCheckpoint go back and find the fork, you went the\nwrong way\nKill Tavakai and you're done with Act 4!"
+			"notes": "! Kill Tavakai, end of Act 4!\n\nKeep heading north\nSaw a Checkpoint? Wrong way, go back to the fork"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "G4_13",
 			"zoneName": "Plunder's Point",
-			"notes": "Optional Area!\nDo the expedition then continue with the act"
+			"notes": "OPTIONAL ZONE\n! Do the expedition, then continue the act\n\nUnlocked by giving 4 Torn Map Pieces to Makoru"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "P1_Town",
 			"zoneName": "Curse of Holten",
-			"notes": "Holten - Sould of the Ferryman - Cheap Greater Runes\nWolvenhold - +2 Passives"
+			"notes": "Wolvenhold - +2 Passives\nHolten     - Soul of the Ferryman - Cheap Greater Runes"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "P2_Town",
 			"zoneName": "The Stolen Barya",
-			"notes": "The Khari Crossing - Skullmaw Stairway - 5% Max Life\nThe Khari Crossing - Worm and Scorpion - +2 Passives\nQimah - Choice of 7 buffs (can change later)"
+			"notes": "The Khari Crossing - Worm and Scorpion - +2 Passives\nThe Khari Crossing - Skullmaw Stairway - 5% Max Life\nQimah              - Choice of 7 buffs (can change later)"
 		},
 		{
 			"lockNoteOption": "unlocked",
 			"zoneCode": "P3_Town",
 			"zoneName": "Doriyani's Contingency",
-			"notes": "Kriar Village - +40 Max Spirit\nHowling Caves - +2 Passives\nKriar Peaks - Elder Maddox - Unique Item"
+			"notes": "Howling Caves - +2 Passives\nKriar Village - +40 Max Spirit\nKriar Peaks   - Elder Maddox - Unique Item"
 		}
 	]
 }

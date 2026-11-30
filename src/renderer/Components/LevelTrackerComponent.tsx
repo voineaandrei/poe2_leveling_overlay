@@ -1,7 +1,8 @@
+import { overlayBackgroundStyle } from './overlayBackground';
 import { useEffect, useState } from "react";
 import { Rnd } from "react-rnd";
 
-export function LevelTrackerComponent() {
+export function LevelTrackerComponent({ opacity, fontSize }: { opacity?: number; fontSize?: number }) {
 	//TODO need to do a lot of renaming here since this was copied from zone tracker
 	//TODO eg there is no dropdown, you can't even input on the level tracker currently
 	const [levelDropdown, setLevelDropdown] = useState({
@@ -133,7 +134,7 @@ export function LevelTrackerComponent() {
 					<button onClick={() => setMoveMode(false)}>Done</button>
 				</div>
 			)}
-			<div className="LevelTracker">
+			<div className="LevelTracker" style={{ ...overlayBackgroundStyle(opacity), fontSize }}>
 				<p>{getDiffLine()}</p>
 				<p className="ExpMulti">Exp Multi: {levelDropdown.expMulti.toString()}</p>
 			</div>

@@ -1,6 +1,6 @@
 import { BrowserWindow } from 'electron';
 import { LogWatcherService } from './LogWatcherService.js';
-import { OverlayPosition, UiSettings } from '../zodSchemas/schemas.js';
+import { DEFAULT_HOTKEYS, Hotkeys, OverlayFontSizes, OverlayOpacity, OverlayPosition, ScreenPosition } from '../zodSchemas/schemas.js';
 import { objectFactory } from '../objectFactory.js';
 
 export class SettingsService {
@@ -17,6 +17,70 @@ export class SettingsService {
 		objectFactory.getStoreService().setGlobalSetting('fontSize', fontSize);
 	}
 
+	getOverlayOpacity(): OverlayOpacity {
+		return objectFactory.getStoreService().getGlobalSetting('overlayBackgroundOpacity');
+	}
+
+	saveOverlayOpacity(overlayOpacity: OverlayOpacity) {
+		const clamp = (n: number) => (Number.isFinite(Number(n)) ? Math.min(1, Math.max(0, Number(n))) : 0.7);
+		objectFactory.getStoreService().setGlobalSetting('overlayBackgroundOpacity', {
+			zoneNotes: clamp(overlayOpacity.zoneNotes),
+			layoutImages: clamp(overlayOpacity.layoutImages),
+			levelTracker: clamp(overlayOpacity.levelTracker),
+			gemTracker: clamp(overlayOpacity.gemTracker),
+		});
+	}
+
+	getHotkeys(): Hotkeys {
+		return { ...DEFAULT_HOTKEYS, ...objectFactory.getStoreService().getGlobalSetting('hotkeys') };
+	}
+
+	saveHotkeys(hotkeys: Hotkeys) {
+		const clean = { ...DEFAULT_HOTKEYS };
+		for (const key of Object.keys(DEFAULT_HOTKEYS) as (keyof Hotkeys)[]) {
+			if (typeof hotkeys[key] === 'string') clean[key] = hotkeys[key].trim();
+		}
+		objectFactory.getStoreService().setGlobalSetting('hotkeys', clean);
+	}
+
+	getOverlayFontSizes(): OverlayFontSizes {
+		const saved = objectFactory.getStoreService().getGlobalSetting('overlayFontSizes');
+		return {
+			zoneNotes: saved?.zoneNotes ?? 0,
+			levelTracker: saved?.levelTracker ?? 0,
+			gemTracker: saved?.gemTracker ?? 0,
+		};
+	}
+
+	saveOverlayFontSizes(sizes: OverlayFontSizes) {
+		// 0 = use the main font size, otherwise keep it in a sane range
+		const clean = (n: number) => (Number(n) > 0 ? Math.min(72, Math.max(6, Math.round(Number(n)))) : 0);
+		objectFactory.getStoreService().setGlobalSetting('overlayFontSizes', {
+			zoneNotes: clean(sizes.zoneNotes),
+			levelTracker: clean(sizes.levelTracker),
+			gemTracker: clean(sizes.gemTracker),
+		});
+	}
+
+	getActNotesCollapsed(): boolean {
+		return objectFactory.getStoreService().getGlobalSetting('actNotesCollapsed') ?? false;
+	}
+
+	saveActNotesCollapsed(collapsed: boolean) {
+		objectFactory.getStoreService().setGlobalSetting('actNotesCollapsed', collapsed);
+	}
+
+	getOverlayToggleButtonPosition(): ScreenPosition {
+		return objectFactory.getStoreService().getGlobalSetting('overlayToggleButtonPosition');
+	}
+
+	saveOverlayToggleButtonPosition(position: ScreenPosition) {
+		objectFactory.getStoreService().setGlobalSetting('overlayToggleButtonPosition', {
+			x: position.x,
+			y: position.y,
+		});
+	}
+
 	getClientTxtPath(): string {
 		return objectFactory.getStoreService().getGameSetting('clientTxtPath');
 	}
@@ -28,12 +92,9 @@ export class SettingsService {
 	): boolean {
 		objectFactory.getStoreService().setGameSetting('clientTxtPath', newPath);
 
-		// Attempt to subscribe to the log watcher again.
-		//TODO there is a case here when someone has a valid path, changes it, then their
-		//TODO app still works until they log in next time. IDK what to do about that
-		if (!objectFactory.getStateTracker().logWatcherActive) {
-			logWatcher.watchClientTxt(mainWindow);
-		}
+		// Always re-subscribe, so changing an already-working path takes effect straight away
+		logWatcher.stopWatching();
+		logWatcher.watchClientTxt(mainWindow);
 
 		//Return the result
 		return objectFactory.getStateTracker().logWatcherActive;

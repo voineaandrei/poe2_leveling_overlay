@@ -1,12 +1,21 @@
+import { overlayBackgroundStyle } from './overlayBackground';
 import { useEffect, useState } from 'react';
 import { Rnd } from 'react-rnd';
+import { trimTrailingEmptyLines } from './Settings/unsavedChanges';
+import { colorizeGems } from './gemColors';
 
-export function GemTrackerComponent() {
+export function GemTrackerComponent({ opacity, fontSize }: { opacity?: number; fontSize?: number }) {
 	const [gemDropdown, setGemDropdown] = useState({
 		selectedLevel: 0,
 		gemLinks: [''],
 		allGemSetupLevels: [0],
 	});
+
+	// Gem names are coloured by attribute (str/dex/int) - the gem list is PoE2 only
+	const [colorGems, setColorGems] = useState(false);
+	useEffect(() => {
+		window.electron.getProfileId().then((profileId) => setColorGems(profileId === 'poe2'));
+	}, []);
 
 	const setGemDropdownFromClientResponse = (response: GemDataDto) => {
 		setGemDropdown({
@@ -148,7 +157,7 @@ export function GemTrackerComponent() {
 					<button onClick={() => setMoveMode(false)}>Done</button>
 				</div>
 			)}
-			<div className="GemTracker">
+			<div className="GemTracker" style={{ ...overlayBackgroundStyle(opacity), fontSize }}>
 				<select
 					className="GemDropdown"
 					name="gemLevelSelected"
@@ -162,23 +171,20 @@ export function GemTrackerComponent() {
 						index: number
 					) {
 						return (
-							<option
-								value={gemSetupLevel}
-								selected={
-									gemSetupLevel == gemDropdown.selectedLevel
-								}
-							>
+							<option key={index} value={gemSetupLevel}>
 								{getGemLevelDisplayString(gemSetupLevel, index)}
 							</option>
 						);
 					})}
 				</select>
 				<div className="GemLinksDiv">
-					{gemDropdown.gemLinks?.map(function (gemLink: string) {
-						return <p className="GemLinks">{gemLink}</p>;
+					{trimTrailingEmptyLines(gemDropdown.gemLinks ?? []).map(function (gemLink: string, index: number) {
+						return (
+							<p key={index} className="GemLinks">
+								{colorGems ? colorizeGems(gemLink) : gemLink}
+							</p>
+						);
 					})}
-					<p className="GemLinks"> </p>
-					{/*  TODO: This is a newline basically, I proooobably shouldn't be doing this lol */}
 				</div>
 				{/* <div className="GemSourcesDiv">
 					{gemDropdown.gemSources?.map(function (gemSource: string) {

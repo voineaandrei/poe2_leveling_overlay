@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Rnd } from 'react-rnd';
 // Import missing components
 import { GeneralSettingsComponent } from './GeneralSettingsComponent';
@@ -6,15 +6,42 @@ import { GemSettingsComponent } from './GemSettingsComponent';
 import { AboutSettingsComponent } from './AboutSettingsComponent';
 import { ActNotesSettingsComponent } from './ActNotesSettingsComponent';
 import { ZoneNotesSettingsComponent } from './ZoneNotesSettingsComponent';
+import { confirmDiscardChanges } from './unsavedChanges';
+
+type SettingsPage = 'General' | 'Gems' | 'Act Notes' | 'Zone Notes' | 'About';
+const SETTINGS_PAGES: SettingsPage[] = ['General', 'Gems', 'Act Notes', 'Zone Notes', 'About'];
 
 export function SettingsComponent({
 	setFontSizeFunction,
 	fontSize,
+	overlayOpacity,
+	setOverlayOpacityFunction,
+	overlayFontSizes,
+	setOverlayFontSizesFunction,
+	hidden,
 }: {
 	setFontSizeFunction: (n: number) => void;
 	fontSize: number;
+	overlayOpacity: OverlayOpacityDto;
+	setOverlayOpacityFunction: (o: OverlayOpacityDto) => void;
+	overlayFontSizes: OverlayFontSizesDto;
+	setOverlayFontSizesFunction: (s: OverlayFontSizesDto) => void;
+	/** Settings stay mounted while closed so unsaved edits survive Ctrl+Alt+S */
+	hidden: boolean;
 }) {
-	const [activePage, setActivePage] = useState<'General' | 'Gems' | 'Act Notes' | 'Zone Notes' | 'About'>('General');
+	const [activePage, setActivePage] = useState<SettingsPage>('General');
+
+	// The active page reports whether it has unsaved edits; switching page unmounts it, which
+	// used to silently throw those edits away.
+	const [pageIsDirty, setPageIsDirty] = useState(false);
+	const handleDirtyChange = useCallback((isDirty: boolean) => setPageIsDirty(isDirty), []);
+
+	const changePage = (page: SettingsPage) => {
+		if (page === activePage) return;
+		if (!confirmDiscardChanges(pageIsDirty)) return;
+		setPageIsDirty(false);
+		setActivePage(page);
+	};
 	const [isHovered, setIsHovered] = useState(false);
 	const [moveMode, setMoveMode] = useState(false);
 
@@ -70,21 +97,6 @@ export function SettingsComponent({
 		});
 	};
 
-	// local editable font size input state
-	const [fontSizeInput, setFontSizeInput] = useState(String(fontSize));
-
-	useEffect(() => {
-		setFontSizeInput(String(fontSize));
-	}, [fontSize]);
-
-	// save button handler to call parent setter
-	const handleSaveFontSize = () => {
-		const parsed = parseInt(fontSizeInput, 10);
-		if (!isNaN(parsed)) {
-			setFontSizeFunction(parsed);
-		}
-	};
-
 	return (
 		<Rnd
 			size={{ width: rndState.width, height: rndState.height }}
@@ -93,7 +105,7 @@ export function SettingsComponent({
 			onResizeStop={(e, direction, ref, delta, position) =>
 				handleResize(e, direction, ref, delta, position)
 			}
-			style={{ backgroundColor: 'rgba(50, 50, 50, 0.7)' }}
+			style={{ backgroundColor: 'rgba(50, 50, 50, 0.7)', display: hidden ? 'none' : undefined }}
 			bounds="parent"
 			disableDragging={!moveMode}
 			enableResizing={moveMode}
@@ -138,45 +150,29 @@ export function SettingsComponent({
 				</div>
 				{/* Sidebar*/}
 				<div className="SettingsSidebar">
-					<button
-						className={`SidebarTab${activePage === 'General' ? ' Active' : ''}`}
-						onClick={() => setActivePage('General')}
-					>
-						<h3>General</h3>
-					</button>
-					<button
-						className={`SidebarTab${activePage === 'Gems' ? ' Active' : ''}`}
-						onClick={() => setActivePage('Gems')}
-					>
-						<h3>Gems</h3>
-					</button>
-					<button
-						className={`SidebarTab${activePage === 'Act Notes' ? ' Active' : ''}`}
-						onClick={() => setActivePage('Act Notes')}
-					>
-						<h3>Act Notes</h3>
-					</button>
-					<button
-						className={`SidebarTab${activePage === 'Zone Notes' ? ' Active' : ''}`}
-						onClick={() => setActivePage('Zone Notes')}
-					>
-						<h3>Zone Notes</h3>
-					</button>
-					<button
-						className={`SidebarTab${activePage === 'About' ? ' Active' : ''}`}
-						onClick={() => setActivePage('About')}
-					>
-						<h3>About</h3>
-					</button>
+					{SETTINGS_PAGES.map((page) => (
+						<button
+							key={page}
+							className={`SidebarTab${activePage === page ? ' Active' : ''}`}
+							onClick={() => changePage(page)}
+						>
+							<h3>{page}</h3>
+						</button>
+					))}
 				</div>
 				{/* Main Content */}
 				<div className="SettingsPageContent">
 					{activePage === 'General' && <GeneralSettingsComponent
 						fontSize={fontSize}
-						setFontSizeFunction={setFontSizeFunction} />}
-					{activePage === 'Gems' && <GemSettingsComponent />}
-					{activePage === 'Act Notes' && <ActNotesSettingsComponent />}
-					{activePage === 'Zone Notes' && <ZoneNotesSettingsComponent />}
+						setFontSizeFunction={setFontSizeFunction}
+						overlayOpacity={overlayOpacity}
+						setOverlayOpacityFunction={setOverlayOpacityFunction}
+						overlayFontSizes={overlayFontSizes}
+						setOverlayFontSizesFunction={setOverlayFontSizesFunction}
+						onDirtyChange={handleDirtyChange} />}
+					{activePage === 'Gems' && <GemSettingsComponent onDirtyChange={handleDirtyChange} />}
+					{activePage === 'Act Notes' && <ActNotesSettingsComponent onDirtyChange={handleDirtyChange} />}
+					{activePage === 'Zone Notes' && <ZoneNotesSettingsComponent onDirtyChange={handleDirtyChange} />}
 					{activePage === 'About' && <AboutSettingsComponent />}
 				</div>
 			</div>

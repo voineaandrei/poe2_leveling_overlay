@@ -28,6 +28,41 @@ export class MigrationService {
         this.MigratePoE1GameSettings();
         this.MigratePoE2GameSettings();
         this.MigrateBuilds();
+        this.RemoveOutdatedNoteLines();
+    }
+
+    /** Old default notes had help text that is no longer true (hotkeys are customisable now) or
+     * just filler. Saved builds keep their own copy of the notes, so strip exactly those lines from
+     * them too. Only these known lines are touched; anything the user wrote stays as it is. */
+    private RemoveOutdatedNoteLines() {
+        const outdatedLines = [
+            "\n\nCtrl+Alt+S to open settings and drag/scale windows",
+            "\nAct and Zone Notes are this wide----------------------------",
+            "\n\nThank you for using Path Of Levelling 2!",
+        ];
+        const clean = (notes: string) => outdatedLines.reduce((text, line) => text.split(line).join(""), notes);
+
+        for (const profileId of ["poe1", "poe2"] as const) {
+            const store = new Store<{ builds?: Record<string, Build> }>({ name: `${profileId}-builds` });
+            const builds = store.get("builds");
+            if (!builds) continue;
+
+            let changed = false;
+            for (const build of Object.values(builds)) {
+                for (const note of [...(build.actNotes ?? []), ...(build.zoneNotes ?? [])]) {
+                    const cleaned = clean(note.notes);
+                    if (cleaned !== note.notes) {
+                        note.notes = cleaned;
+                        changed = true;
+                    }
+                }
+            }
+
+            if (changed) {
+                log.info(`Removed outdated help lines from saved ${profileId} notes`);
+                store.set("builds", builds);
+            }
+        }
     }
 
     private MigrateGlobalSettings() {

@@ -6,8 +6,12 @@ export class StateTracker {
 	settingsOpen: boolean = false;
 	zoneNotesOpen: boolean = true;
 	layoutImagesOpen: boolean = true;
-	levelTrackerOpen: boolean = true;
+	// Hidden by default, toggle with its hotkey (Ctrl+Alt+L)
+	levelTrackerOpen: boolean = false;
 	gemTrackerOpen: boolean = true;
+
+	// Master switch: hides every overlay element at once (hotkey / toggle button / tray)
+	overlayHidden: boolean = false;
 
 	logWatcherActive: boolean = false;
 

@@ -1,8 +1,17 @@
+import { overlayBackgroundStyle } from '../overlayBackground';
 import { useEffect, useRef, useState } from "react";
 import { Rnd } from "react-rnd";
+import { formatNotes } from "./notesFormatting";
 
 
-export function ZoneNotesComponent(props: { sharedZoneCode: string; setSharedZoneCode: any }) {
+export function ZoneNotesComponent(props: {
+	sharedZoneCode: string;
+	setSharedZoneCode: any;
+	opacity?: number;
+	fontSize?: number;
+	actNotesCollapsed: boolean;
+	toggleActNotesCollapsed: () => void;
+}) {
 	// Create state for zone dropdown
 	const [zoneDropdown, setZoneDropdown] = useState({
 		actNameSelected: "",
@@ -11,6 +20,7 @@ export function ZoneNotesComponent(props: { sharedZoneCode: string; setSharedZon
 		allZoneNames: [""],
 		currentActNotes: "",
 		currentZoneNotes: "",
+		receivedActNoteLines: [] as string[],
 	});
 
 	const setZoneDropdownFromDto = (zoneTracker: ZoneDataDto) => {
@@ -21,6 +31,7 @@ export function ZoneNotesComponent(props: { sharedZoneCode: string; setSharedZon
 			allZoneNames: zoneTracker.allZonesInAct,
 			currentActNotes: zoneTracker.actNotes,
 			currentZoneNotes: zoneTracker.zoneNotes,
+			receivedActNoteLines: zoneTracker.receivedActNoteLines ?? [],
 		});
 	};
 
@@ -164,7 +175,15 @@ export function ZoneNotesComponent(props: { sharedZoneCode: string; setSharedZon
 					<button onClick={() => setMoveMode(false)}>Done</button>
 				</div>
 			)}
-			<div className="ZoneNotes">
+			<div className="ZoneNotes" style={{ ...overlayBackgroundStyle(props.opacity), fontSize: props.fontSize }}>
+				<div className="ActNotesHeader">
+				<button
+					className="ActNotesToggle"
+					onClick={props.toggleActNotesCollapsed}
+					title={props.actNotesCollapsed ? "Show act notes" : "Hide act notes"}
+				>
+					{props.actNotesCollapsed ? "▸" : "▾"}
+				</button>
 				<select
 					className="ZoneDropdown"
 					name="actNameSelected"
@@ -182,7 +201,10 @@ export function ZoneNotesComponent(props: { sharedZoneCode: string; setSharedZon
 						);
 					})}
 				</select>
-				<p className="ZoneOrActNotes">{zoneDropdown.currentActNotes}</p>
+				</div>
+				{!props.actNotesCollapsed && (
+					<p className="ZoneOrActNotes">{formatNotes(zoneDropdown.currentActNotes, zoneDropdown.receivedActNoteLines, true)}</p>
+				)}
 				<select
 					className="ZoneDropdown"
 					name="zoneNameSelected"
@@ -204,7 +226,7 @@ export function ZoneNotesComponent(props: { sharedZoneCode: string; setSharedZon
 						);
 					})}
 				</select>
-				<p className="ZoneOrActNotes">{zoneDropdown.currentZoneNotes}</p>
+				<p className="ZoneOrActNotes">{formatNotes(zoneDropdown.currentZoneNotes)}</p>
 			</div>
 		</Rnd>
 	);

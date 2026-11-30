@@ -40,7 +40,30 @@ electron.contextBridge.exposeInMainWorld("electron", {
 		});
 	},
 	getFontSize: async () => ipcRendererInvokeGet("getFontSize"),
+	getProfileId: async () => ipcRendererInvokeGet("getProfileId"),
 	saveFontSize: async (fontSize: number) => ipcRendererInvokePost("saveFontSize", fontSize),
+
+	getOverlayOpacity: async () => ipcRendererInvokeGet("getOverlayOpacity"),
+	getOverlayFontSizes: async () => ipcRendererInvokeGet("getOverlayFontSizes"),
+	saveOverlayFontSizes: async (sizes) => ipcRendererInvokePost("saveOverlayFontSizes", sizes),
+	saveOverlayOpacity: async (overlayOpacity) =>
+		ipcRendererInvokePost("saveOverlayOpacity", overlayOpacity),
+	getIsOverlayHidden: async () => ipcRendererInvokeGet("getIsOverlayHidden"),
+	postToggleOverlayHidden: async () => ipcRendererInvokeGet("postToggleOverlayHidden"),
+	setMouseInteractive: async (interactive: boolean) =>
+		ipcRendererInvokePost("setMouseInteractive", interactive),
+	getOverlayToggleButtonPosition: async () =>
+		ipcRendererInvokeGet("getOverlayToggleButtonPosition"),
+	saveOverlayToggleButtonPosition: async (position) =>
+		ipcRendererInvokePost("saveOverlayToggleButtonPosition", position),
+
+	getHotkeys: async () => ipcRendererInvokeGet("getHotkeys"),
+	getActNotesCollapsed: async () => ipcRendererInvokeGet("getActNotesCollapsed"),
+	postResetReceivedRewards: async () => ipcRendererInvokeGet("postResetReceivedRewards"),
+	postToggleActNotesCollapsed: async () => ipcRendererInvokeGet("postToggleActNotesCollapsed"),
+	saveHotkeys: async (hotkeys) => ipcRendererInvokePost("saveHotkeys", hotkeys),
+	setHotkeysSuspended: async (suspended: boolean) =>
+		ipcRendererInvokePost("setHotkeysSuspended", suspended),
 
 	getIsClientWatcherActive: async () => ipcRendererInvokeGet("getIsClientWatcherActive"),
 	getClientPath: async () => ipcRendererInvokeGet("getClientPath"),

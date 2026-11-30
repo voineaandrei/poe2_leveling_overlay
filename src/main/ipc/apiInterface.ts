@@ -10,7 +10,36 @@ declare global {
 			subscribeToHotkeys: (callback: (hotkeyEvent: HotkeyEvent) => void) => void;
 			getFontScalingFactor: () => Promise<number>;
 			getFontSize: () => Promise<number>;
+			/** Which game the app is set up for (gem colours only apply to PoE2) */
+			getProfileId: () => Promise<"poe1" | "poe2">;
 			saveFontSize: (fontSize: number) => void;
+
+			// Overlay opacity / hide-all toggle
+			getOverlayOpacity: () => Promise<OverlayOpacityDto>;
+			getOverlayFontSizes: () => Promise<OverlayFontSizesDto>;
+			saveOverlayFontSizes: (sizes: OverlayFontSizesDto) => void;
+			saveOverlayOpacity: (overlayOpacity: OverlayOpacityDto) => void;
+			getIsOverlayHidden: () => Promise<boolean>;
+			/** Flips the hide-all state, returns the new value (true = hidden) */
+			postToggleOverlayHidden: () => Promise<boolean>;
+			/** Lets the click-through overlay accept clicks while hovering the toggle button */
+			setMouseInteractive: (interactive: boolean) => void;
+			getOverlayToggleButtonPosition: () => Promise<ScreenPositionDto>;
+			saveOverlayToggleButtonPosition: (position: ScreenPositionDto) => void;
+
+			// Act notes collapsed/expanded in the zone notes overlay
+			getActNotesCollapsed: () => Promise<boolean>;
+			/** Un-ticks every received reward of the current character */
+			postResetReceivedRewards: () => Promise<ZoneDataDto>;
+			/** Flips it, returns the new value (true = collapsed) */
+			postToggleActNotesCollapsed: () => Promise<boolean>;
+
+			// Customisable hotkeys
+			getHotkeys: () => Promise<HotkeySettingsDto>;
+			/** Saves + re-registers the hotkeys, returns what is now active and what failed */
+			saveHotkeys: (hotkeys: HotkeysDto) => Promise<HotkeySettingsDto>;
+			/** Turns global hotkeys off while the user is recording a new key combo */
+			setHotkeysSuspended: (suspended: boolean) => void;
 
 			// Client.txt tracking
 			getIsClientWatcherActive: () => Promise<boolean>;

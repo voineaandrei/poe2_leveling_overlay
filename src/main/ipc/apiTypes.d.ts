@@ -17,8 +17,28 @@ type channelReturnTypeMapping = {
 	saveGemOverlayPositionSettings: void;
 
 	getFontScalingFactor: number;
+	getProfileId: "poe1" | "poe2";
 	getFontSize: number;
 	saveFontSize: number;
+
+	// Overlay opacity / hide-all toggle
+	getOverlayOpacity: OverlayOpacityDto;
+	getOverlayFontSizes: OverlayFontSizesDto;
+	saveOverlayFontSizes: void;
+	saveOverlayOpacity: void;
+	getIsOverlayHidden: boolean;
+	postToggleOverlayHidden: boolean;
+	setMouseInteractive: void;
+	getOverlayToggleButtonPosition: ScreenPositionDto;
+	saveOverlayToggleButtonPosition: void;
+
+	// Customisable hotkeys
+	getHotkeys: HotkeySettingsDto;
+	getActNotesCollapsed: boolean;
+	postResetReceivedRewards: ZoneDataDto;
+	postToggleActNotesCollapsed: boolean;
+	saveHotkeys: HotkeySettingsDto;
+	setHotkeysSuspended: void;
 
 	getClientPath: string;
 	saveClientPath: boolean;
@@ -83,6 +103,13 @@ type channelRequestTypeMapping = {
 
 	saveFontSize: number;
 
+	saveOverlayOpacity: OverlayOpacityDto;
+	saveOverlayFontSizes: OverlayFontSizesDto;
+	setMouseInteractive: boolean;
+	saveOverlayToggleButtonPosition: ScreenPositionDto;
+	saveHotkeys: HotkeysDto;
+	setHotkeysSuspended: boolean;
+
 	saveClientPath: string;
 
 	postBuildSelected: string;
@@ -120,8 +147,48 @@ type HotkeyEvent = {
 	| "ToggleZoneNotes"
 	| "ToggleLayoutImages"
 	| "ToggleLevelTracker"
-	| "ToggleGemTracker";
+	| "ToggleGemTracker"
+	| "ToggleAllOverlays"
+	| "ToggleActNotes";
 	value: boolean;
+};
+
+type OverlayOpacityDto = {
+	zoneNotes: number;
+	layoutImages: number;
+	levelTracker: number;
+	gemTracker: number;
+};
+
+type HotkeyAction =
+	| "toggleAllOverlays"
+	| "toggleSettings"
+	| "toggleZoneNotes"
+	| "toggleLayoutImages"
+	| "toggleLevelTracker"
+	| "toggleGemTracker"
+	| "toggleActNotes";
+
+/** Electron accelerator per action, e.g. "Ctrl+Alt+S" ("" = no hotkey) */
+type HotkeysDto = Record<HotkeyAction, string>;
+
+type HotkeySettingsDto = {
+	hotkeys: HotkeysDto;
+	defaults: HotkeysDto;
+	/** Actions whose hotkey Windows refused (already used by another app, or invalid) */
+	failed: HotkeyAction[];
+};
+
+/** Font size per overlay box, 0 = use the main font size */
+type OverlayFontSizesDto = {
+	zoneNotes: number;
+	levelTracker: number;
+	gemTracker: number;
+};
+
+type ScreenPositionDto = {
+	x: number;
+	y: number;
 };
 
 type SaveGemSetupsRequest = {
@@ -182,6 +249,8 @@ type ZoneDataDto = {
 	allZonesInAct: string[];
 	actNotes: string;
 	zoneNotes: string;
+	/** Act notes lines whose reward was received ("You have received ..." in Client.txt) */
+	receivedActNoteLines: string[];
 };
 
 type LevelDataDto = {

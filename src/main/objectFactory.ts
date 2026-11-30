@@ -6,6 +6,7 @@ import { SettingsService } from "./services/Settings.js";
 import { StoreService } from "./services/StoreService.js";
 import { GemTracker } from "./trackers/GemTracker.js";
 import { LevelTracker } from "./trackers/LevelTracker.js";
+import { RewardTracker } from "./trackers/RewardTracker.js";
 import { StateTracker } from "./trackers/StateTracker.js";
 import { ZoneTracker } from "./trackers/ZoneTracker.js";
 import { ProfileId } from "./zodSchemas/schemas.js";
@@ -23,6 +24,7 @@ type Trackers = {
 	zoneTracker: ZoneTracker;
 	levelTracker: LevelTracker;
 	gemTracker: GemTracker;
+	rewardTracker: RewardTracker;
 };
 
 // Union type for ObjectFactory's getOrCreate
@@ -113,6 +115,10 @@ class ObjectFactory {
 			const storeService = this.getStoreService();
 			return new LevelTracker(storeService);
 		});
+	}
+
+	getRewardTracker(): RewardTracker {
+		return this.getOrCreateObject("rewardTracker", () => new RewardTracker());
 	}
 
 	getGemTracker(): GemTracker {

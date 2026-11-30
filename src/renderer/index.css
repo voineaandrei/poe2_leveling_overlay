@@ -3,6 +3,20 @@
 	src: local('Jetbrains Mono Regular'), url(/fonts/JetBrainsMono-Regular.woff2), format('woff2');
 }
 
+/* Real bold face (font-synthesis is off, so without it "bold" would look regular) */
+@font-face {
+	font-family: 'Jetbrains Mono Regular';
+	font-weight: 700;
+	src: url(/fonts/JetBrainsMono-Bold.woff2) format('woff2');
+}
+
+@font-face {
+	font-family: 'Jetbrains Mono Regular';
+	font-weight: 700;
+	font-style: italic;
+	src: url(/fonts/JetBrainsMono-BoldItalic.woff2) format('woff2');
+}
+
 ::-webkit-scrollbar {
 	width: 0;
 	/* Remove scrollbar space */
@@ -1074,7 +1088,8 @@ react-draggable {
 	position: relative;
 
 	color: white;
-	background-color: rgba(50, 50, 50, 0.7);
+	background-color: rgba(50, 50, 50, var(--bg-alpha, 0.7));
+	text-shadow: var(--text-outline, none);
 
 	white-space: pre-wrap;
 }
@@ -1094,7 +1109,7 @@ react-draggable {
 	text-align: center;
 
 	appearance: none;
-	background-color: rgba(50, 50, 50);
+	background-color: rgba(50, 50, 50, var(--bg-alpha, 1));
 	border: 0px;
 }
 
@@ -1113,7 +1128,7 @@ react-draggable {
 	display: flex;
 	flex-direction: row-reverse;
 	justify-content: flex-start;
-	background-color: rgba(50, 50, 50, 0.7);
+	background-color: rgba(50, 50, 50, var(--bg-alpha, 0.7));
 }
 
 .LayoutImageContainer {
@@ -1155,7 +1170,8 @@ react-draggable {
 	text-align: start;
 
 	color: white;
-	background-color: rgba(50, 50, 50, 0.7);
+	background-color: rgba(50, 50, 50, var(--bg-alpha, 0.7));
+	text-shadow: var(--text-outline, none);
 
 	white-space: pre-wrap;
 }
@@ -1190,7 +1206,8 @@ react-draggable {
 	text-align: start;
 
 	color: white;
-	background-color: rgba(50, 50, 50, 0.7);
+	background-color: rgba(50, 50, 50, var(--bg-alpha, 0.7));
+	text-shadow: var(--text-outline, none);
 
 	white-space: pre-wrap;
 }
@@ -1210,11 +1227,414 @@ react-draggable {
 	text-align: center;
 
 	appearance: none;
-	background-color: rgba(50, 50, 50);
+	background-color: rgba(50, 50, 50, var(--bg-alpha, 1));
 	border: 0px;
 }
 
 .GemSources,
 .GemLinks {
 	background-color: rgb(0, 0, 0, 0);
+}
+/* Mouse moves are now forwarded to the overlay (for the Hide/Show button), so make sure the
+   per-tracker Move/Resize buttons only ever appear while settings are open */
+.overlay-container-hidden .TrackerMoveResizeButtonContainer {
+	display: none;
+}
+
+/* Hide/Show whole overlay button */
+.OverlayToggle {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	opacity: 0.55;
+	transition: opacity 0.15s;
+}
+
+.OverlayToggle:hover,
+.overlay-container-shown .OverlayToggle {
+	opacity: 1;
+}
+
+.OverlayToggle--hidden {
+	opacity: 0.35;
+}
+
+.OverlayToggleButton {
+	background: rgba(35, 41, 58, 0.85);
+	color: #fff;
+	border: 1px solid #353e54;
+	border-radius: 4px;
+	padding: 2px 8px;
+	cursor: pointer;
+	font-size: 0.85em;
+	white-space: nowrap;
+}
+
+.OverlayToggleButton:hover {
+	background: #353e54;
+}
+
+.OverlayToggleGrip {
+	color: #fff;
+	background: rgba(35, 41, 58, 0.85);
+	border-radius: 4px;
+	padding: 2px 4px;
+	cursor: move;
+	user-select: none;
+}
+
+/* Opacity sliders (General settings) */
+.OpacitySettingsWrapper {
+	margin-bottom: 8px;
+}
+
+.OpacitySliderRow {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-left: 12px;
+	margin-bottom: 6px;
+}
+
+.OpacitySliderLabel {
+	min-width: 140px;
+}
+
+.OpacitySlider {
+	width: 180px;
+	accent-color: #7fc7ff;
+	cursor: pointer;
+}
+
+.OpacitySliderValue {
+	min-width: 48px;
+	text-align: right;
+}
+
+/* Unsaved changes / new build hints (Gems, Act Notes, Zone Notes settings) */
+.UnsavedChangesBadge {
+	color: #f0ad4e;
+	font-weight: bold;
+	white-space: nowrap;
+}
+
+.NewBuildHint {
+	color: #bbb;
+	font-style: italic;
+	margin-left: 0 !important;
+}
+
+.GemSettingsAddBuildContainer,
+.ActNotesSettingsAddBuildContainer,
+.ZoneNotesSettingsAddBuildContainer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.GemSettingsAddBuildContainer .NewBuildHint,
+.ActNotesSettingsAddBuildContainer .NewBuildHint,
+.ZoneNotesSettingsAddBuildContainer .NewBuildHint {
+	flex-basis: 100%;
+}
+
+/* Dropdown lists keep a solid background even when the tracker background is transparent */
+.ZoneDropdown option,
+.GemDropdown option {
+	background-color: rgb(50, 50, 50);
+	text-shadow: none;
+}
+
+.OpacitySettingsHint {
+	opacity: 0.75;
+	font-size: 0.9em;
+}
+
+/* Customisable hotkeys (General settings) */
+.HotkeySettings {
+	margin-left: 12px;
+}
+
+.HotkeyRow {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 6px;
+	flex-wrap: wrap;
+}
+
+.HotkeyLabel {
+	min-width: 220px;
+}
+
+.HotkeyButton {
+	min-width: 170px;
+	padding: 3px 10px;
+	background: #23293a;
+	color: white;
+	border: 1px solid #4a5570;
+	border-radius: 4px;
+	font-family: inherit;
+	font-size: inherit;
+	cursor: pointer;
+	text-align: center;
+}
+
+.HotkeyButton:hover {
+	background: #353e54;
+}
+
+.HotkeyButton--recording {
+	border-color: #7fc7ff;
+	color: #7fc7ff;
+}
+
+.HotkeyButton--failed {
+	border-color: #d9534f;
+}
+
+.HotkeyClearButton {
+	background: none;
+	border: none;
+	color: #aaa;
+	cursor: pointer;
+	font-size: 1.1em;
+	padding: 0 4px;
+}
+
+.HotkeyClearButton:hover {
+	color: #d9534f;
+}
+
+.HotkeyFailed,
+.HotkeyError {
+	color: #f0ad4e;
+}
+
+.SettingsOverlay p.HotkeyError {
+	margin-left: 0;
+}
+
+.HotkeyFooter {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-top: 8px;
+	flex-wrap: wrap;
+}
+
+.HotkeyResetButton {
+	padding: 3px 10px;
+	background: #353e54;
+	color: white;
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+	font-family: inherit;
+	font-size: inherit;
+}
+
+.HotkeyResetButton:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
+.HotkeyHint {
+	opacity: 0.75;
+	font-size: 0.9em;
+}
+
+/* Gem names coloured by attribute in the gem tracker (str = red, dex = green, int = blue);
+   every gem is bold, skill/spirit gems are also italic.
+   Overrides the ".GemTracker *" rule so the spans don't get their own padding/background. */
+.GemTracker .GemName {
+	padding: 0;
+	flex-grow: 0;
+	position: static;
+	background-color: transparent;
+	font-weight: bold;
+}
+
+/* Skill and spirit gems in italic and underlined, so the main skill stands out from its supports
+   (hybrid gems draw their own two-colour underline below) */
+.GemTracker .GemName--kind-skill,
+.GemTracker .GemName--kind-spirit {
+	font-style: italic;
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.2em;
+}
+
+.GemTracker .GemName--str { color: #ff6b5e; }
+.GemTracker .GemName--dex { color: #6fdc6f; }
+.GemTracker .GemName--int { color: #6fa8ff; }
+
+/* Hybrid gems: the whole name split by one diagonal (corner to corner) between the two
+   colours, with a two-colour underline so they stand out as hybrids */
+.GemTracker .GemName--str-dex { --gem-colour-1: #ff6b5e; --gem-colour-2: #6fdc6f; }
+.GemTracker .GemName--str-int { --gem-colour-1: #ff6b5e; --gem-colour-2: #6fa8ff; }
+.GemTracker .GemName--dex-int { --gem-colour-1: #6fdc6f; --gem-colour-2: #6fa8ff; }
+
+.GemTracker .GemName--hybrid {
+	position: relative;
+	text-decoration: none;
+	display: inline-block;
+	white-space: nowrap;
+	background-image: linear-gradient(to bottom right, var(--gem-colour-1) 50%, var(--gem-colour-2) 50%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	/* a text-shadow would paint over the clipped gradient, so outline with a filter instead */
+	text-shadow: none;
+	filter: var(--text-outline-filter, none);
+}
+
+.GemTracker .GemName--hybrid::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0.08em;
+	height: 2px;
+	background: linear-gradient(to right, var(--gem-colour-1) 50%, var(--gem-colour-2) 50%);
+}
+
+/* --- Act / zone notes formatting (see notesFormatting.tsx) ---
+   Overrides ".ZoneNotes *" so the highlight spans don't get their own padding/background */
+.ZoneNotes .NoteNav,
+.ZoneNotes .NoteNavKeyword,
+.ZoneNotes .NoteNavExit,
+.ZoneNotes .NoteNavDestination,
+.ZoneNotes .NoteReward,
+.ZoneNotes .NoteGemReward,
+.ZoneNotes .NoteHeading,
+.ZoneNotes .NoteImportant,
+.ZoneNotes .NoteOptional,
+.ZoneNotes .NoteKill,
+.ZoneNotes .NoteFlask,
+.ZoneNotes .NoteItem {
+	padding: 0;
+	flex-grow: 0;
+	position: static;
+	background-color: transparent;
+}
+
+.ZoneNotes .NoteNavKeyword { font-weight: bold; }
+.ZoneNotes .NoteNavExit { color: #6fdc6f; font-weight: bold; }
+.ZoneNotes .NoteNavDestination { color: #5fd7e6; font-weight: bold; }
+.ZoneNotes .NoteReward { color: #f2c14e; font-weight: bold; }
+.ZoneNotes .NoteGemReward { color: #c79bff; font-weight: bold; }
+/* Reward colour by type (notesFormatting.tsx rewardTypeClass) */
+.ZoneNotes .NoteReward.NoteRewardPassive { color: #7ee36a; }
+.ZoneNotes .NoteReward.NoteRewardFire { color: #ff9248; }
+.ZoneNotes .NoteReward.NoteRewardCold { color: #7fc8ff; }
+.ZoneNotes .NoteReward.NoteRewardLightning { color: #fff36b; }
+.ZoneNotes .NoteReward.NoteRewardSpirit { color: #e6b8ff; }
+.ZoneNotes .NoteReward.NoteRewardLife { color: #ff4040; }
+.ZoneNotes .NoteReward.NoteRewardMana { color: #6f9bff; }
+.ZoneNotes .NoteHeading { font-weight: bold; text-decoration: underline; }
+.ZoneNotes .NoteImportant { color: #ffd166; font-weight: bold; }
+.ZoneNotes .NoteOptional { opacity: 0.55; }
+
+/* Act dropdown row with the collapse button */
+.ZoneNotes .ActNotesHeader {
+	display: flex;
+	flex-grow: 0;
+	padding: 0;
+	background-color: transparent;
+}
+
+.ZoneNotes .ActNotesHeader .ZoneDropdown {
+	flex-grow: 1;
+}
+
+.ZoneNotes .ActNotesToggle {
+	flex-grow: 0;
+	padding: 0 8px;
+	border: 0;
+	color: white;
+	background-color: rgba(50, 50, 50, var(--bg-alpha, 1));
+	font-family: inherit;
+	font-size: inherit;
+	cursor: pointer;
+}
+
+.ZoneNotes .ActNotesToggle:hover {
+	color: #5fd7e6;
+}
+
+.NotesFormattingHint {
+	opacity: 0.75;
+	font-size: 0.9em;
+	white-space: normal;
+}
+
+/* Act notes rewards already received (from Client.txt) */
+.ZoneNotes .NoteReceived,
+.ZoneNotes .NoteReceivedTick {
+	padding: 0;
+	flex-grow: 0;
+	position: static;
+	background-color: transparent;
+}
+.ZoneNotes .NoteReceived {
+	text-decoration: line-through;
+	opacity: 0.5;
+}
+.ZoneNotes .NoteReceivedTick {
+	color: #6fdc6f;
+	font-weight: bold;
+}
+
+.ActNotesSettingsResetRewardsButton {
+	margin-right: 8px;
+	padding: 4px 10px;
+	background: #353e54;
+	color: white;
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+	font-family: inherit;
+	font-size: inherit;
+}
+.ActNotesSettingsResetRewardsButton:hover {
+	background: #4a5570;
+}
+
+/* Act notes: where the reward comes from */
+.ZoneNotes .NoteKill { color: #ff6b5e; font-weight: bold; }
+.ZoneNotes .NoteFlask { color: #ff4040; font-weight: bold; }
+
+/* "OPTIONAL ZONE" first line: a badge so skippable zones stand out */
+.ZoneNotes .NoteOptionalZone {
+	padding: 0 6px;
+	flex-grow: 0;
+	position: static;
+	background-color: #e8a33d;
+	color: #1a1a1a;
+	font-weight: bold;
+	text-shadow: none;
+	border-radius: 2px;
+}
+.ZoneNotes .NoteItem { color: #6fdc6f; font-weight: bold; }
+
+.FontSizeResetButton {
+	padding: 1px 8px;
+	background: #353e54;
+	color: white;
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+	font-family: inherit;
+	font-size: 0.9em;
+}
+.FontSizeResetButton:hover {
+	background: #4a5570;
+}
+
+/* Dropdowns follow the box font size too (selects do not inherit it by default) */
+.ZoneDropdown,
+.GemDropdown {
+	font-size: inherit;
 }
