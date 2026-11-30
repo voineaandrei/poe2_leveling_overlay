@@ -134,8 +134,9 @@ export class UpdateService {
 	/** Closes the app and installs the downloaded update (installed version only) */
 	installNow() {
 		if (!this.readyToInstall || this.isPortable) return;
-		// isSilent = false shows the installer's progress; isForceRunAfter = start the app again
-		getAutoUpdater().quitAndInstall(false, true);
+		// isSilent = no installer window; isForceRunAfter = start the overlay again once installed
+		log.info(`UpdateService: restarting to install ${this.latestVersion}`);
+		getAutoUpdater().quitAndInstall(true, true);
 	}
 
 	/** Portable exe: just read the newest release's version from the GitHub API */

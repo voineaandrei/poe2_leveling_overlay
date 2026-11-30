@@ -101,14 +101,28 @@ function buildTrayMenu(mainWindow: BrowserWindow) {
 /** "Restart to update" / "Download" at the top of the tray menu when a newer version exists */
 function updateTrayItems(): Electron.MenuItemConstructorOptions[] {
 	const update = updateService.getUpdateInfo();
-	if (!update.latestVersion) return [];
+	if (!update.canCheck) return []; // running from source
 	let item: Electron.MenuItemConstructorOptions;
 	if (update.readyToInstall) {
-		item = { label: `Restart to update to v${update.latestVersion}`, click: () => updateService.installNow() };
-	} else if (update.isPortable) {
-		item = { label: `Download v${update.latestVersion}`, click: () => shell.openExternal(update.releaseUrl) };
-	} else {
+		// Installs silently, then starts the overlay again
+		item = {
+			label: `Restart to update to v${update.latestVersion}`,
+			click: () => updateService.installNow(),
+		};
+	} else if (update.latestVersion && update.isPortable) {
+		item = {
+			label: `Download v${update.latestVersion}`,
+			click: () => shell.openExternal(update.releaseUrl),
+		};
+	} else if (update.latestVersion) {
 		item = { label: `Downloading v${update.latestVersion}...`, enabled: false };
+	} else if (update.checking) {
+		item = { label: "Checking for updates...", enabled: false };
+	} else {
+		item = {
+			label: `Check for updates (v${update.currentVersion})`,
+			click: () => void updateService.check(),
+		};
 	}
 	return [item, { type: "separator" }];
 }
@@ -137,6 +151,7 @@ function setSettingsOpen(mainWindow: BrowserWindow, open: boolean) {
 function toggleOverlayHidden(mainWindow: BrowserWindow, fromOverlayButton = false): boolean {
 	const stateTracker = objectFactory.getStateTracker();
 	stateTracker.overlayHidden = !stateTracker.overlayHidden;
+	stateTracker.saveOverlayVisibility();
 
 	// Hiding everything also closes settings, otherwise the window would keep eating clicks
 	if (stateTracker.overlayHidden && stateTracker.settingsOpen) {
@@ -188,6 +203,9 @@ async function createWindow() {
 
 	tray = new Tray(trayImage);
 	tray.setToolTip(`Path Of Levelling 2 v${app.getVersion()}`);
+	// A left click opens the menu too (Windows only does it on right click), so
+	// "Restart to update" is one click away
+	tray.on("click", () => tray?.popUpContextMenu());
 
 	// Set up main window
 	const mainWindow = new BrowserWindow({
@@ -303,6 +321,11 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 	// Hide/show the whole overlay
 	ipcMainHandle("getIsOverlayHidden", async (_) => {
 		return objectFactory.getStateTracker().overlayHidden;
+	});
+
+	// Which elements were shown when the overlay was last closed
+	ipcMainHandle("getOverlayVisibility", async (_) => {
+		return objectFactory.getStateTracker().getOverlayVisibility();
 	});
 
 	ipcMainHandle("postToggleOverlayHidden", async (_) => {
@@ -855,6 +878,7 @@ function toggleTracker(
 ) {
 	const stateTracker = objectFactory.getStateTracker();
 	stateTracker[stateKey] = !stateTracker[stateKey];
+	stateTracker.saveOverlayVisibility();
 	sendHotkeyEvent(mainWindow, hotkey, stateTracker[stateKey]);
 }
 

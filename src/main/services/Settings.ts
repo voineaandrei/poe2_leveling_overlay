@@ -1,6 +1,6 @@
 import { BrowserWindow } from 'electron';
 import { LogWatcherService } from './LogWatcherService.js';
-import { DEFAULT_HOTKEYS, Hotkeys, OverlayFontSizes, OverlayOpacity, OverlayPosition, ScreenPosition } from '../zodSchemas/schemas.js';
+import { DEFAULT_HOTKEYS, DEFAULT_OVERLAY_VISIBILITY, Hotkeys, OverlayVisibility, OverlayFontSizes, OverlayOpacity, OverlayPosition, ScreenPosition } from '../zodSchemas/schemas.js';
 import { objectFactory } from '../objectFactory.js';
 
 export class SettingsService {
@@ -60,6 +60,15 @@ export class SettingsService {
 			levelTracker: clean(sizes.levelTracker),
 			gemTracker: clean(sizes.gemTracker),
 		});
+	}
+
+	getOverlayVisibility(): OverlayVisibility {
+		const saved = objectFactory.getStoreService().getGlobalSetting('overlayVisibility');
+		return { ...DEFAULT_OVERLAY_VISIBILITY, ...saved };
+	}
+
+	saveOverlayVisibility(visibility: OverlayVisibility) {
+		objectFactory.getStoreService().setGlobalSetting('overlayVisibility', { ...visibility });
 	}
 
 	getActNotesCollapsed(): boolean {

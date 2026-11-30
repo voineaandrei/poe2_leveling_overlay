@@ -20,6 +20,7 @@ declare global {
 			saveOverlayFontSizes: (sizes: OverlayFontSizesDto) => void;
 			saveOverlayOpacity: (overlayOpacity: OverlayOpacityDto) => void;
 			getIsOverlayHidden: () => Promise<boolean>;
+			getOverlayVisibility: () => Promise<OverlayVisibilityDto>;
 			/** Flips the hide-all state, returns the new value (true = hidden) */
 			postToggleOverlayHidden: () => Promise<boolean>;
 			/** Lets the click-through overlay accept clicks while hovering the toggle button */

@@ -73,6 +73,12 @@ function App() {
 			setOverlayOpacity({ ...DEFAULT_OPACITY, ...opacity });
 		});
 		window.electron.getIsOverlayHidden().then(setOverlayHidden);
+		window.electron.getOverlayVisibility().then((visibility) => {
+			setZoneNotesActive(visibility.zoneNotes);
+			setLayoutImagesActive(visibility.layoutImages);
+			setLevelTrackerActive(visibility.levelTracker);
+			setGemTrackerActive(visibility.gemTracker);
+		});
 		window.electron.getActNotesCollapsed().then(setActNotesCollapsed);
 		window.electron.getOverlayFontSizes().then(setOverlayFontSizes);
 	}, []);

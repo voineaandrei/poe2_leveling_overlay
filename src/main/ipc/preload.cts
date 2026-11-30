@@ -49,6 +49,7 @@ electron.contextBridge.exposeInMainWorld("electron", {
 	saveOverlayOpacity: async (overlayOpacity) =>
 		ipcRendererInvokePost("saveOverlayOpacity", overlayOpacity),
 	getIsOverlayHidden: async () => ipcRendererInvokeGet("getIsOverlayHidden"),
+	getOverlayVisibility: async () => ipcRendererInvokeGet("getOverlayVisibility"),
 	postToggleOverlayHidden: async () => ipcRendererInvokeGet("postToggleOverlayHidden"),
 	setMouseInteractive: async (interactive: boolean) =>
 		ipcRendererInvokePost("setMouseInteractive", interactive),

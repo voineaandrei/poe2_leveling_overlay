@@ -17,7 +17,35 @@ export class StateTracker {
 
 	constructor() { }
 
-	init() {}
+	/** Show/hide each element the way it was left last time */
+	init() {
+		const saved = objectFactory.getSettingsService().getOverlayVisibility();
+		this.zoneNotesOpen = saved.zoneNotes;
+		this.layoutImagesOpen = saved.layoutImages;
+		this.levelTrackerOpen = saved.levelTracker;
+		this.gemTrackerOpen = saved.gemTracker;
+		this.overlayHidden = saved.overlayHidden;
+	}
+
+	/** Remember what is shown/hidden, so it survives restarts and updates */
+	saveOverlayVisibility() {
+		objectFactory.getSettingsService().saveOverlayVisibility({
+			zoneNotes: this.zoneNotesOpen,
+			layoutImages: this.layoutImagesOpen,
+			levelTracker: this.levelTrackerOpen,
+			gemTracker: this.gemTrackerOpen,
+			overlayHidden: this.overlayHidden,
+		});
+	}
+
+	getOverlayVisibility(): OverlayVisibilityDto {
+		return {
+			zoneNotes: this.zoneNotesOpen,
+			layoutImages: this.layoutImagesOpen,
+			levelTracker: this.levelTrackerOpen,
+			gemTracker: this.gemTrackerOpen,
+		};
+	}
 
 	saveSessionState() {
 		objectFactory.getStoreService().setGameSetting('lastSessionState',

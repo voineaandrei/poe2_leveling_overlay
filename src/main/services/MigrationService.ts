@@ -1,6 +1,6 @@
 import Store from "electron-store";
 import log from "electron-log";
-import screen from "electron";
+import screen, { app } from "electron";
 import fs from 'fs';
 import path from 'path';
 import { z } from 'zod';
@@ -101,10 +101,12 @@ export class MigrationService {
         if (dataValidationResult.success) {
             log.warn("Stripping unknown keys and filling missing Global Settings with defaults");
             objectFactory.getStoreService().setAllGlobalSettings(dataValidationResult.data);
-            return;
         } else {
-            log.warn("Resetting Global Settings to defaults");
-            objectFactory.getStoreService().setAllGlobalSettings(GlobalSettingsZodSchema.parse({}));
+            log.warn("Repairing Global Settings: keeping the valid values, resetting only the broken ones");
+            this.BackupSettingsFile("globalSettings", globalSettings);
+            objectFactory.getStoreService().setAllGlobalSettings(
+                this.RepairSettings(GlobalSettingsZodSchema, { ...GlobalSettingsZodSchema.parse({}), fontSize: defaultFontSize }, globalSettings, "globalSettings")
+            );
         }
     }
 
@@ -128,8 +130,11 @@ export class MigrationService {
             log.warn("Filling missing PoE1 Game Settings with defaults");
             objectFactory.getStoreService().setAllGameSettingsForProfileId("poe1", dataValidationResult.data);
         } else {
-            log.warn("Resetting PoE1 Game Settings to defaults");
-            objectFactory.getStoreService().setAllGameSettingsForProfileId("poe1", DefaultPoE1GameSettings.parse({}));
+            log.warn("Repairing PoE1 Game Settings: keeping the valid values, resetting only the broken ones");
+            this.BackupSettingsFile("poe1-gameSettings", poe1GameSettings);
+            objectFactory.getStoreService().setAllGameSettingsForProfileId("poe1",
+                this.RepairSettings(GameSettingsZodSchema, DefaultPoE1GameSettings.parse({}), poe1GameSettings, "poe1-gameSettings")
+            );
         }
     }
 
@@ -151,8 +156,11 @@ export class MigrationService {
             log.warn("Filling missing PoE2 Game Settings with defaults");
             objectFactory.getStoreService().setAllGameSettingsForProfileId("poe2", dataValidationResult.data);
         } else {
-            log.warn("Resetting PoE2 Game Settings to defaults");
-            objectFactory.getStoreService().setAllGameSettingsForProfileId("poe2", DefaultPoE2GameSettings.parse({}));
+            log.warn("Repairing PoE2 Game Settings: keeping the valid values, resetting only the broken ones");
+            this.BackupSettingsFile("poe2-gameSettings", poe2GameSettings);
+            objectFactory.getStoreService().setAllGameSettingsForProfileId("poe2",
+                this.RepairSettings(GameSettingsZodSchema, DefaultPoE2GameSettings.parse({}), poe2GameSettings, "poe2-gameSettings")
+            );
         }
     }
 
@@ -364,6 +372,65 @@ export class MigrationService {
             poe1NewBuildStore.set('builds', poe1MigratedBuilds);
         };
 
+    }
+
+    /** A settings file that doesn't match the schema any more (e.g. a value of the wrong type after
+     * an update). Rather than throwing everything away, keep every value that is still valid and
+     * reset only the broken ones. Objects (hotkeys, positions...) are repaired key by key too. */
+    private RepairSettings<T extends z.ZodObject<any>>(schema: T, defaults: z.infer<T>, current: unknown, label: string): z.infer<T> {
+        const repaired = this.RepairObject(schema, defaults ?? {}, current, label);
+        const result = schema.safeParse(repaired);
+        if (result.success) return result.data;
+
+        // Should not happen, but never leave the app without settings
+        log.warn(`Could not repair ${label}, resetting to defaults:`, z.treeifyError(result.error));
+        return defaults;
+    }
+
+    private RepairObject(schema: z.ZodObject<any>, defaults: any, current: unknown, path: string): Record<string, unknown> {
+        const currentObject = (current && typeof current === "object" && !Array.isArray(current))
+            ? current as Record<string, unknown>
+            : {};
+        const repaired: Record<string, unknown> = {};
+
+        for (const [key, fieldSchema] of Object.entries(schema.shape as Record<string, z.ZodType>)) {
+            const value = currentObject[key];
+            const fallback = defaults?.[key];
+
+            if (value === undefined) {
+                if (fallback !== undefined) repaired[key] = fallback;
+                continue;
+            }
+
+            const parsed = fieldSchema.safeParse(value);
+            if (parsed.success) {
+                repaired[key] = parsed.data;
+                continue;
+            }
+
+            // A broken object: go one level deeper and keep its valid parts
+            let inner: z.ZodType = fieldSchema;
+            while (inner instanceof z.ZodDefault || inner instanceof z.ZodOptional) inner = inner.unwrap() as z.ZodType;
+            if (inner instanceof z.ZodObject && value && typeof value === "object" && !Array.isArray(value)) {
+                repaired[key] = this.RepairObject(inner, fallback ?? {}, value, `${path}.${key}`);
+            } else {
+                log.warn(`Settings: ${path}.${key} was invalid, reset to its default`);
+                if (fallback !== undefined) repaired[key] = fallback;
+            }
+        }
+
+        return repaired;
+    }
+
+    /** Keeps a copy of the settings as they were before a repair, next to the settings files */
+    private BackupSettingsFile(name: string, data: unknown) {
+        try {
+            const backupPath = path.join(app.getPath("userData"), `${name}-backup.json`);
+            fs.writeFileSync(backupPath, JSON.stringify(data, null, "	"), "utf-8");
+            log.info(`Settings backup written to ${backupPath}`);
+        } catch (e) {
+            log.warn(`Could not back up ${name}`, e);
+        }
     }
 
     /** Checks existing settings, trims extra keys and fills defaults.

@@ -87,6 +87,25 @@ export const HotkeysZodSchema = z.object({
 	toggleActNotes: z.string().default(DEFAULT_HOTKEYS.toggleActNotes),
 });
 
+// Which overlay elements are shown (hotkeys / tray / toggle button). Saved so they come back the
+// same after a restart or an update.
+export const DEFAULT_OVERLAY_VISIBILITY = {
+	zoneNotes: true,
+	layoutImages: true,
+	levelTracker: false,
+	gemTracker: true,
+	// Master switch: everything hidden at once
+	overlayHidden: false,
+};
+
+export const OverlayVisibilityZodSchema = z.object({
+	zoneNotes: z.boolean().default(DEFAULT_OVERLAY_VISIBILITY.zoneNotes),
+	layoutImages: z.boolean().default(DEFAULT_OVERLAY_VISIBILITY.layoutImages),
+	levelTracker: z.boolean().default(DEFAULT_OVERLAY_VISIBILITY.levelTracker),
+	gemTracker: z.boolean().default(DEFAULT_OVERLAY_VISIBILITY.gemTracker),
+	overlayHidden: z.boolean().default(DEFAULT_OVERLAY_VISIBILITY.overlayHidden),
+});
+
 export const GlobalSettingsZodSchema = z.object({
 	version: z.number().default(1),
 	selectedProfile: z.enum(["poe1", "poe2"]).default("poe2"),
@@ -103,6 +122,7 @@ export const GlobalSettingsZodSchema = z.object({
 	overlayFontSizes: OverlayFontSizesZodSchema.default({ zoneNotes: 0, levelTracker: 0, gemTracker: 0 }),
 	// Act notes folded away in the zone notes overlay
 	actNotesCollapsed: z.boolean().default(false),
+	overlayVisibility: OverlayVisibilityZodSchema.default({ ...DEFAULT_OVERLAY_VISIBILITY }),
 });
 
 export type GlobalSettings = z.infer<typeof GlobalSettingsZodSchema>;
@@ -111,6 +131,7 @@ export type ScreenPosition = z.infer<typeof ScreenPositionZodSchema>;
 export type Hotkeys = z.infer<typeof HotkeysZodSchema>;
 export type OverlayFontSizes = z.infer<typeof OverlayFontSizesZodSchema>;
 export type HotkeyAction = keyof Hotkeys;
+export type OverlayVisibility = z.infer<typeof OverlayVisibilityZodSchema>;
 export type ProfileId = z.infer<typeof ProfileId>;
 
 // --- Type schemas for the GameSettings store --- //

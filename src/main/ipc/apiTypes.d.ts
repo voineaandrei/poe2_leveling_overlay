@@ -27,6 +27,7 @@ type channelReturnTypeMapping = {
 	saveOverlayFontSizes: void;
 	saveOverlayOpacity: void;
 	getIsOverlayHidden: boolean;
+	getOverlayVisibility: OverlayVisibilityDto;
 	postToggleOverlayHidden: boolean;
 	setMouseInteractive: void;
 	getOverlayToggleButtonPosition: ScreenPositionDto;
@@ -175,6 +176,14 @@ type HotkeyEvent = {
 	| "ToggleAllOverlays"
 	| "ToggleActNotes";
 	value: boolean;
+};
+
+/** Which overlay elements are shown (saved between restarts) */
+type OverlayVisibilityDto = {
+	zoneNotes: boolean;
+	layoutImages: boolean;
+	levelTracker: boolean;
+	gemTracker: boolean;
 };
 
 type OverlayOpacityDto = {
