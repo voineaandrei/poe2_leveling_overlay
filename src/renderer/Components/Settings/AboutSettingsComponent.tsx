@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { checkForUpdatesNow, useUpdateInfo } from './useUpdateInfo';
 
-const FORK_URL = 'https://github.com/voineaandrei/poe2_leveling_overlay';
-const ORIGINAL_URL = 'https://github.com/Kami-Guru/path-of-levelling-2';
+const SOURCE_URL = 'https://github.com/voineaandrei/poe2_leveling_overlay';
 
 /** What the update check found, and what the user can do about it */
 function UpdateStatus({ update }: { update: UpdateInfoDto }) {
@@ -44,7 +43,6 @@ export function AboutSettingsComponent() {
 	return (
 		<div className="AboutSettingsWrapper">
 			<h3>About</h3>
-			<p>Path of Levelling 2 - A Levelling Overlay</p>
 			<p>Version {update?.currentVersion ?? '...'}</p>
 			{update && <UpdateStatus update={update} />}
 			{update?.canCheck && (
@@ -60,11 +58,7 @@ export function AboutSettingsComponent() {
 					</button>
 				</p>
 			)}
-			<p></p>
-			<p>Documentation available <a href="https://kami-guru.github.io/path-of-levelling-2/">here</a></p>
-			<p>Source code of this version available <a href={FORK_URL}>here</a></p>
-			<p>Created by Kami Guru (<a href={ORIGINAL_URL}>original</a>)</p>
-			<p>Special thanks to Lolcohol for the layout images, and RayOfSunshine for the additional assets.</p>
+			<p>Source code available <a href={SOURCE_URL}>here</a></p>
 		</div>
 	);
 }
